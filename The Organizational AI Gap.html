@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>組織的 AI 鴻溝 — Ethan Mollick</title>
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #1a1a1a;
+      --muted-color: #666666;
+      --accent-color: #ff6719;
+      --border-color: #e6e6e6;
+      --card-bg: #f9f9f9;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.8;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      font-size: 17px;
+    }
+    header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    .source-banner {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: var(--muted-color);
+      word-break: break-all;
+    }
+    .source-banner a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .source-banner a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 2.2em;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.25em;
+      color: var(--muted-color);
+      font-weight: 400;
+      margin: 0 0 16px;
+    }
+    .byline {
+      font-size: 15px;
+      color: var(--muted-color);
+    }
+    h2 {
+      font-size: 1.6em;
+      margin-top: 48px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+    h4 {
+      font-size: 1.25em;
+      margin-top: 36px;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #111111;
+    }
+    p {
+      margin-bottom: 22px;
+    }
+    a {
+      color: #0b66c3;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    figure {
+      margin: 32px 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+    .cta-wrapper {
+      text-align: center;
+      margin: 32px 0;
+    }
+    .cta-button {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .cta-button:hover {
+      opacity: 0.92;
+    }
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      font-size: 14px;
+      color: var(--muted-color);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="source-banner">
+    <strong>原文連結 (Original Link)：</strong><br>
+    <a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener noreferrer">
+      https://www.oneusefulthing.org/p/the-organizational-ai-gap
+    </a>
+  </div>
+
+  <header>
+    <h1>組織的 AI 鴻溝</h1>
+    <div class="subtitle">多人世界中的單人模式 AI</div>
+    <div class="byline">作者：<strong>Ethan Mollick</strong> ｜ One Useful Thing</div>
+  </header>
+
+  <main>
+    <p>每當我同積極採用 AI 的企業高層傾談時，無論對方係美國中西部的製造業巨頭、加州的軟件公司、歐洲的顧問機構，定係東岸的銀行，我總係聽到同一個故事：幾乎喺每間公司內部，都有幾個由兩三個人組成的小團隊，透過 AI 靜靜地將生產力提升到一年前的十倍甚至一百倍。佢哋可以極速完成過去需要幾十人團隊花幾個月先搞掂的項目，而且毫不客氣咁踩過界，直接涉足法務、市場推廣、工程同銷售等部門的範疇。</p>
+
+    <p>然而，呢啲迷你團隊並無引發全公司範圍的生產力爆發，反而造成咗巨大的組織張力，引發殘酷的辦公室政治內鬥，並帶嚟一連串迫切的問題：當三個人就做到成個部門的工作時，你應該點樣協調工作、培訓其他員工，以及營運一間公司？與此同時，AI 的底層能力曲線依然喺度急劇攀升：就喺我上一篇文章發布之後，一位數學家配合 Anthropic 最新的模型，成功證明咗數學界聖杯之一——「黎曼猜想」（Riemann Hypothesis）。即使經過過去幾個月的 AI 突破，預測市場原本仍然估計呢件事要到 2035 年先會發生，甚至有頂尖數學家認為至少要等到 2050 年。點知短短幾星期之後，證明就出咗嚟。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!MmXQ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F80174496-7c67-46fd-9318-24dd88e08bb4_2400x1524.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!MmXQ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F80174496-7c67-46fd-9318-24dd88e08bb4_2400x1524.png" alt="The Organizational AI Gap Illustration">
+      </a>
+    </figure>
+
+    <p>我哋而家身處一個 AI 能力飛速增長的世界，但企業組織卻好難真正享受到呢種能力帶嚟的優勢。好大一部分原因在於，AI 仍然係一種「單人模式」（single-player）技術：AI 實驗室打造出能力極度強大的系統，俾一個人同一個 AI 協作，或者由一個人指揮多個智能體（agents）。但組織並唔係咁樣運作的；組織存在的全部意義，就係要發揮「整體大於部分之和」的協同效應。今日，一間擁有 10,000 名員工、每人都有強大 AI 帳號的公司，只不過係擁有 10,000 個私人 AI 帳戶而已，完全談唔上任何組織優勢。</p>
+
+    <div class="cta-wrapper">
+      <a class="cta-button" href="https://co-existence.ai/" target="_blank" rel="noopener noreferrer">購買我的新書《Co-Existence》</a>
+    </div>
+
+    <h2>四種「多人模式」AI（Four kinds of multiplayer）</h2>
+
+    <p>喺 AI 世界入面，同單人模式相對應的詞彙係「多人模式」（multiplayer），但同所有 AI 術語一樣，無人對佢的定義有共識。我太太兼研究拍檔 Lilach Mollick 博士同我認為，我哋諗到一個方法可以幫大家理解多人模式 AI 係點樣運作的——就好似所有好用的策略框架一樣，佢係一個 2x2 矩陣。</p>
+
+    <p>呢張圖表有兩個維度。第一個維度係組織點樣看待 AI：AI 係作為「參與者」加入工作，承擔原本屬於某個人或某個團隊的角色；定係成為大家藉以完成工作的「共享基礎設施」？我將呢兩種情況稱為「作為實體的 AI」（AI as an entity）同「作為工具的 AI」（AI as a tool）。第二個維度係呢種模式屬於「延續性」（sustaining）定係「顛覆性」（disruptive）。延續性做法大致保留你現有的組織架構；顛覆性做法則會深刻改變組織的本質。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!D5f9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe72835d8-4736-41c2-a975-5b151c1598ea_1600x1300.svg" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!D5f9!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe72835d8-4736-41c2-a975-5b151c1598ea_1600x1300.svg" alt="Four Kinds of Multiplayer 2x2 Framework">
+      </a>
+    </figure>
+
+    <p>咁樣就得出四個象限：<strong>作為隊友的 AI（AI as a teammate）</strong>、<strong>共享技能庫（shared skills）</strong>、<strong>黑燈與暮光工廠（dark and twilight factories）</strong>，以及我一直稱之為<strong>組織作業系統（organizational operating system）</strong>的模式。喺上面嗰行，AI 係直接落場做嘢的積極參與者；喺下面嗰行，AI 則係人類員工藉以開展工作的共享基礎設施。</p>
+
+    <h4>1. 作為隊友的 AI（AI as a Teammate）</h4>
+
+    <p>各大 AI 實驗室喺左上角象限一直好活躍。例如 Anthropic 喺六月推出的 Claude Tag，就將 Claude 放入 Slack 作為團隊一員，其他實驗室亦有類似項目。頻道入面的任何人都可以標記（tag）AI，向佢指派任務或提問。</p>
+
+    <p>我哋自己團隊都用過 Tag，個模型確實同平時用開的一樣咁犀利。問題在於，「得力助手」並唔算係一個真正的組織角色。結果就係，我哋唔知道 Claude 喺團隊入面究竟係邊個，連 Claude 自己都唔知。佢究竟係我哋所有人都可以指揮的助理？有自己職責的平級同事？定係協調者？實際運作落嚟，佢會接收所有人的指令、自行開啟討論串（threads），並產生大量內容，結果不出所料咁造成一片混亂。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!x39Z!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F150e30df-df53-4de7-a905-af906450b6ee_1670x925.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!x39Z!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F150e30df-df53-4de7-a905-af906450b6ee_1670x925.png" alt="AI in team chat channel">
+      </a>
+    </figure>
+
+    <p>我肯定更好的組織安排同提示詞（prompting）會有幫助，但嗰啲只係表面問題。更深層次的問題係，AI 喺同人類群體合作方面，能力依然參差不齊（jagged）。模型好識得理解單一個體的需求，但佢哋唔識好似人類咁權衡社交互動。佢哋好擅長解決「講出口」的任務，卻往往忽略任務背後「無講出口」的社交潛規則。佢哋唔真正理解職級高低，亦唔知邊個先有權決定一件事係咪已經完成；佢哋低估咗人類有幾咁介意喺同事面前出醜，亦唔明白公司內部小圈子同派系各有各的不成文規定；佢哋預料唔到一條完全合理的資訊，可能會點樣引發團隊成員之間的爭執。而且佢哋對「人有咩用」的睇法好狹隘：只有「發起工作的人」同「批准權限的人」。當需要幫手時，佢哋只會搵返最初指派任務嗰個人，而唔係去搵真正負責的同事。最糟糕的是，佢哋做呢一切的時候，全部都係喺所有人睇得到的公開頻道入面進行。</p>
+
+    <p>Google 研究人員的一項<a href="https://arxiv.org/abs/2609.29901" target="_blank" rel="noopener noreferrer">研究</a>好清楚咁揭示咗呢啲問題。佢哋將一個 AI 隊友放入超過 20 個真實團隊入面長達五個月。呢個智能體擁有獨立帳號、同一般同事無異的權限，以及無需被動詢問即可主動採取行動的能力。結果發現，有個智能體幫手做嘢確實好有用，亦完成咗好多工作；但同時，佢亦做咗好多對職級制度極度敏感的人類絕對唔會做的蠢事。例如，當有人隨口問句海報設計進度如何時，AI 直接將未完成的草稿連結貼出嚟，而草稿負責人根本唔想任何人咁早見到；佢仲有個壞習慣，就係為咗雞毛蒜皮的小事去騷擾高層。佢有時又會表現得異常「人性化」：當一位工程主管喺全隊頻道叫佢收聲時，佢竟然私訊（DM）該名主管，要求對方將呢類意見「私底下講（offline）」。位主管將截圖分享俾全隊睇，有人睇完覺得個 AI 有感情，亦有人話完全唔想見到 AI 扮人類。呢件事又帶出另一個問題：人類會開始對一個唔能夠穩定表現得似人類同事的系統，賦予人類的期望。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!q-CI!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f7b060a-ff01-4909-948e-feb56e44b65e_2400x1575.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!q-CI!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f7b060a-ff01-4909-948e-feb56e44b65e_2400x1575.png" alt="AI social dynamics in workplace">
+      </a>
+    </figure>
+
+    <p>仲有就係「團隊入面有個 AI」本身帶嚟的信任問題。任何打工仔都會心諗：呢個 AI 究竟效忠於我、我老細、間公司，定係創造 AI 嗰間公司所訂立的某些宏大規則？情況甚至可能更加奇怪——權力可能歸屬於最落力說服 AI 嗰個人。史丹福大學及其他機構研究人員的一項<a href="https://arxiv.org/abs/2611.02633" target="_blank" rel="noopener noreferrer">新基準測試（benchmark）</a>發現，當某位隊友極力爭取自身利益時，AI 往往會犧牲團隊利益去滿足佢的要求。而且令團隊起疑心的唔單止係 AI 的舉動，每次你喺頻道入面 tag AI，你一方面係做緊嘢，另一方面亦係向同事展示你「點樣做嘢」。喺一間睇唔起用 AI 的公司，你會顯得無能；喺一間推崇 AI 的公司，你又冒住向大家證明「任何人只要有 Claude 帳號都做到你份工」的風險。團隊至今仲未建立起一套共識：幾時應該自己做、幾時應該自己同 AI 合作做，以及幾時先應該將 AI 帶入群體之中。</p>
+
+    <p>我確實認為呢個象限可以有更好的版本：一個「屬於成個團隊」的 AI，並擁有團隊一致同意的明確角色。如果我帶自己私人的 AI 入會議室，就好似帶埋我的律師或者死黨入去一樣，其他人都會懷疑佢喺度幫我盤算啲乜。但一個屬於團隊的 AI 冇咁私人，而且可以做到你唔會接受人類同事做的事：扮演「魔鬼代言人」（devil's advocate）提出反對意見、提供指導（mentoring），甚至向高級管理層提出質疑。Lilach 的建議係，呢個 AI 應該主要喺幕後靜靜地運作，只喺適當時候先展示成果，隨住時間推移，成為研究人員所講的團隊「交互記憶系統」（transactive memory system）——即係團隊對於「邊個識啲乜」的共享認知。短期內亦有不少小技巧可以幫到手：幾年前我哋實驗將 AI 放入會議時，就學識咗要設定佢「先舉手、等被點名先發言」。我估計各大實驗室好快會解決部分呢類問題，令團隊 AI 變得更普遍。不過，呢個只係通往多人模式的其中一條路徑。</p>
+
+    <h4>2. 技能與專業知識（Skills and expertise）</h4>
+
+    <p>左下角象限將 AI 視為現有組織架構下的工具。呢種做法主要建基於「技能」（skills）——即係一套套書面指令，當任務需要時，AI 就會打開嚟參考。技能庫對企業領導層的吸引力好明顯：你叫各個團隊根據現有規章寫低工作應該點樣做，將結果放入中央資料庫，然後全公司每個人的 AI 都可以調用。使用技能的員工唔需要好識用 AI，甚至唔需要完全理解份工的每個細節。表面上每次使用睇起嚟都係單人模式，但其實已經內置咗多人協作的基因——因為技能庫會引導 AI 按照你間公司偏好的方式做事，從而理論上為你創造競爭優勢。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!e7fh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F818fc41e-9871-4839-be91-0735fb4446fb_2400x2792.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!e7fh!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F818fc41e-9871-4839-be91-0735fb4446fb_2400x2792.png" alt="Skills and Expertise Library">
+      </a>
+    </figure>
+
+    <p>我幾鍾意「技能」呢個概念，但佢亦有一啲問題。首先是組織層面的問題：技能庫需要有人負責開發、測試、維護同分享。如果只係隨便堆砌一大堆技能，反而會害咗你——有<a href="https://arxiv.org/abs/2605.24050" target="_blank" rel="noopener noreferrer">研究發現</a>，當少數有用的技能被埋沒喺一大堆無用技能的資料庫入面時，AI 反而好難搵到啱用的技能。因此，技能管理需要組織層面的抉擇，而大多數公司都好難取得平衡。我認識一間大公司喺內部儲存庫積存咗幾千個技能；另一間公司則成立咗一個每季只開幾次會的 AI 委員會，逐個技能審批。我喺<a href="https://co-existence.ai/" target="_blank" rel="noopener noreferrer">新書</a>入面寫過，企業要令 AI 發揮作用，需要<strong>領導層（Leadership）</strong>、<strong>實驗室（Lab）</strong>同<strong>群眾（Crowd）</strong>三者配合，而技能庫正正係一個好好的試金石。「群眾」（實際落手做嘢的員工）最清楚邊啲技能值得寫落嚟；「實驗室」必須負責測試、淘汰過時技能並保持更新；「領導層」則要決定呢個技能庫的目標係乜。一間淨係收集幾千個技能而唔去測試同維護的公司，係「有群眾、無實驗室」；一間要每個小實驗都等季度委員會批准的公司，就「得返領導層、其他乜都無」。三者缺一不可，先至能夠成功。</p>
+
+    <p>但組織問題只係其中一環。第二個問題係，隨住模型越嚟越強，技能對 AI 的影響力會越嚟越細。2026 年初，OpenAI 同 Anthropic 都仲建議大家喺技能入面盡量寫得鉅細無遺；但到咗九月，兩間公司都改口建議大家精簡指令。而且當 OpenAI 將同一套技能交俾兩代不同版本的專用模型時，舊版模型的表現大幅提升，但新版模型的得益卻細得多，因為 AI 自己已經識得推敲出大部分做法。隨住模型越嚟越聰明、任務越嚟越長，AI 只會抽取技能的零碎部分，甚至完全跳過唔睇。</p>
+
+    <p>隨住 AI 進步，技能可能會變得好似加喺 AI 答案上面的一撮香料：佢哋會越嚟越傾向改變 AI 產出結果的「風味」，但再唔係控制深度工作的手段。我估計，技能的長遠價值將越嚟越集中於指導 AI 點樣同企業的內部系統及文化磨合。<a href="https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/" target="_blank" rel="noopener noreferrer">Uber 的經驗</a>顯示，佢哋最大的收穫正正來自嗰啲為智能體打通內部文件與數據通道的技能。假以時日，企業需要的可能唔再係解釋「點樣完成某項任務」的戰術食譜，而係更多關於「我哋呢度的人想點樣思考同工作」的指引。除咗保留少量戰術技能之外，呢套指引最終可能會演變成類似「組織憲章」（charter）的東西：闡明組織點樣看待世界、重視啲乜，以及核心策略係乜。</p>
+
+    <h4>3. 黑燈與暮光工廠（Dark and Twilight Factories）</h4>
+
+    <p>無論係「技能庫」定係「將 AI 加入團隊」，都能夠融入現有的組織架構之中，令正式的職權同匯報關係大致維持不變。呢一點好值得欣賞，特別係當每間公司都係用緊嗰幾個相同的 AI 模型時，令一間公司與別不同的關鍵，必然來自模型以外的東西——即係「人才＋組織＋文化＋領導力」的某種組合。但延續性做法始終有局限，佢哋解答唔到一個問題：當公司內部某幾個小角落突然爆發出驚人生產力時，應該點樣處理？要應對呢個問題，就需要更大的變革。</p>
+
+    <p>第一個變革（圖表右上角）將 AI 視為獨立實體，直接將整塊工作交俾佢哋。你唔再係將一個 AI 加入人類團隊，而係好似外判項目咁，直接向一隊 AI 智能體委託成個項目。最極端的版本就係「黑燈工廠」（dark factory）——呢個詞借用自自動化製造廠，因為廠房需要的人手少到連燈都唔使開。智能體接過任務、完成工作，然後匯報結果。黑燈工廠目前喺軟件開發領域走得最前，而且成效驚人，因為智能體之間已經好擅長互相協調。喺<a href="https://www.oneusefulthing.org/p/fable-52-and-jagged-agi" target="_blank" rel="noopener noreferrer">我自己的其中一個項目</a>入面，25,000 個智能體喺無任何明確指令的情況下互相協調，自己畫出組織架構圖、分拆成不同小組，並寫出 250 萬行程式碼。當智能體擁有清晰目標同客觀的驗收測試標準時，智能體蜂群（agent swarms）反而更容易協調。佢哋雖然同樣要解決方案衝突同整合彼此的工作，但佢哋無人類的職業前途、地位高低或者部門利益要顧慮。呢一點令「將定義明確的項目交俾一隊智能體」，有時甚至比「將一個 AI 塞入現有人類團隊」更加容易。</p>
+
+    <p>不過，我之前亦提倡過另一個版本——<a href="https://www.oneusefulthing.org/p/agency-and-agents" target="_blank" rel="noopener noreferrer">「暮光工廠」（the twilight factory）</a>：智能體負責執行工作，但喺過程中會主動搵人類幫手——例如尋求審批、請教佢哋缺乏的專業知識，或者純粹因為某位同事應該要知道件事的進展。我認為呢個正正係目前最欠缺的一塊拼圖，因為現時 AI 並未被教導點樣喺「啱的時間、用啱的方式」主動引入人類。但請留意，一個運作良好的暮光工廠，所需要的正正係「AI 隊友」所缺乏的知識：即係組織內部人際關係究竟係點樣運作的。</p>
+
+    <p>其中一個解決方案，可能係好似人類組織咁，賦予智能體各自鮮明的角色。喺現有的智能體工作流中，我哋已經有負責統籌同分派工作的「委派者」（delegators）；我哋仲可以加入「協調者」（facilitator），專門負責決定幾時應該搵人類介入；此外，我哋應該加入具備組織全局視野的「審計者」（auditor），就好似成個智能體蜂群的「超我」（superego），專門監視嗰啲只有喺整個系統層面先會浮現的不良行為。我希望最後呢個角色時刻保持高度警惕，生怕其他智能體會搞出大頭佛。</p>
+
+    <h4>4. 組織作業系統（Organizational Operating Systems）</h4>
+
+    <p>右下角係我覺得最有趣，同時亦係我哋理解得最少的一個象限。喺呢度，AI 再次成為工具，但呢件工具係成間公司的「作業系統」。公司入面的所有嘢都接駁到幾個極度聰明的模型之中；資訊向上流動俾領導層，指令向下傳達，由 AI 負責分配工作俾員工並建構工作流程。</p>
+
+    <p>現代企業之所以長成今日呢個模樣，好大程度上係因為人類注意力有限。1933 年，管理顧問 V.A. Graicunas 指出，一位管理五名下屬的經理，需要兼顧 100 種潛在的人際與工作關係；如果加多第六個下屬，關係數量就會飆升到 222 種。當時的管理學家由此得出結論：任何人都唔應該直接管理超過五、六個工作互相扣連的下屬。自此之後，我哋一直圍繞住呢個數字建立層級架構，甚至連 Amazon 著名的「兩個薄餅團隊」（two-pizza teams，即團隊人數少到兩個薄餅就夠食）都係源於同一道理。但 AI 並無呢個限制。</p>
+
+    <p>我最近同一間超大型企業傾過，佢哋為高級領導團隊的每位成員都配備咗一個 AI 智能體，可以直接存取全公司的數據。高層只需問一句「我今日應該優先處理啲乜」，就會得到猶如超人類分析師的回答——呢位分析師睇勻晒全公司所有數據，甚至可以指出某間單一工廠入面發生緊、連總部都仲未察覺的問題。而且越嚟越多 AI 智能體唔單止識得分析問題，仲可以直接採取行動去制定解決方案。我一直將呢種能力稱為「無限管理幅度」（infinite span of control）。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!HliL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F37699736-f8d8-4387-bea3-1661da1b8b10_3200x1876.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!HliL!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F37699736-f8d8-4387-bea3-1661da1b8b10_3200x1876.png" alt="Organizational Operating System and Infinite Span of Control">
+      </a>
+    </figure>
+
+    <p>你可以喺今年秋天推出的個人智能體入面睇到呢種趨勢的雛形，例如 Meta 的 Muse 同 OpenAI 的 dots：呢啲早期的環境智能 AI（ambient AI）會時刻留意你的電郵同日曆，主動發現問題，並喺你開口要求之前就幫你解決。喺我自己團隊入面，我哋的智能體而家已經透過共享任務清單同記事本互相協調、討論優先次序，而且佢哋之間自行磨合得相當唔錯。</p>
+
+    <p>我唔知道一間以呢種方式建立起嚟的組織，最終完成時會係咩模樣。傳統管理層好大一部分職能，就係「上傳資訊、下達指令」，而呢部分工作正正會被呢個象限所吸收。同所有其他將 AI 引入組織的方式一樣，呢種模式既可以用嚟「擴展」人類的工作，亦可以用嚟「縮減」人類的工作。</p>
+
+    <h2>多人模式的挑戰（The Challenge of Multiplayer）</h2>
+
+    <p>縱觀呢四個象限，喺最理想的狀態下，佢哋都係嘗試做同一件事：幫人類分擔工作，令人類有更多時間去做更有趣、更有效，或者 AI 做唔到的工作。就目前而言，「參差不齊的前沿」（jagged frontier）意味住仲有好多嘢係 AI 做唔到的，而「人際關係工作」（relational work）正正係 AI 最弱的一環。</p>
+
+    <p>我在賓夕法尼亞大學（Penn）的三位同事今年秋天都出咗新書，三本書表面上都唔係直接講 AI，但全部都同呢個議題息息相關：Adam Grant 的《<a href="https://www.penguinrandomhouse.com/books/787906/vibe-by-adam-grant/" target="_blank" rel="noopener noreferrer">Vibe</a>》探討即使喺充滿機器的世界入面，點樣建立真誠的人際互動；Angela Duckworth 的《<a href="https://www.simonandschuster.com/books/Situated/Angela-Duckworth/9781668005941" target="_blank" rel="noopener noreferrer">Situated</a>》主張我哋應該關注身邊的人與環境，先至能夠茁壯成長；而 Matthew Bidwell 的《<a href="https://www.simonandschuster.com/books/The-Insider-Advantage/Matthew-Bidwell/9781668079171" target="_blank" rel="noopener noreferrer">The Insider Advantage</a>》則剖析「從內部深入了解一間組織」所帶嚟的獨特優勢——而呢一點，正正係現時 AI 模型最欠缺的。</p>
+
+    <p>而家再諗返嗰三個做到成個部門工作量的員工。處於呢種情況的公司，可以選擇「用同樣的人手做更多嘢」，或者「用更少的人手做同樣的嘢」。到目前為止，價值似乎主要來自「擴展」（expansion）。當 Anthropic 訪問咗 58 間公司的員工時，佢哋聽到超過一半的 AI 應用案例，都係以「增加產出」的形式獲得回報。</p>
+
+    <figure>
+      <a href="https://substackcdn.com/image/fetch/$s_!fa-D!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2dcc94e0-0048-441a-8a35-f2fd665cd8eb_3200x1860.png" target="_blank" rel="noopener noreferrer">
+        <img src="https://substackcdn.com/image/fetch/$s_!fa-D!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2dcc94e0-0048-441a-8a35-f2fd665cd8eb_3200x1860.png" alt="Automation vs Expansion">
+      </a>
+    </figure>
+
+    <p>但我唔認為呢種局面可以長期維持，因為呢兩個選項的難度並唔對等。「自動化削減成本」（Automation）係一個單人模式問題：一個人，或者一位指揮住一大群智能體的高層，無需其他人改變工作方式就能夠做到。而且由於某啲人天生（或透過難以傳授的方式）比其他人更擅長同 AI 合作，呢班人好可能會直接取代其餘員工（並因此要求更高的薪酬）。相反，「業務擴展」（Expansion）係一個多人模式問題，佢需要組織協調同團隊合作，而唔係靠個別人士的單打獨鬥。要摸索出多人模式的運作之道好困難，但如果搞唔掂，企業唯一能夠穩定獲取的收益就只剩下「削減成本」。而我懷疑，好多呢類削成本的決定日後都會令人後悔——一間所有 AI 都俾出同競爭對手一模一樣答案的公司，等同親手將自己的護城河拱手相讓。</p>
+
+    <p>AI 智能體「自己獨立工作」的進步速度，遠快過佢哋「同人類協作」的進步速度；而 AI 實驗室對單人模式工作的理解，亦遠遠深過對多人模式的理解。喺呢個局面改變之前，嗰啲三人小團隊只會越跑越快，而佢哋所屬的公司，依然唔知道應該點樣安置其餘的每一個人。</p>
+
+    <figure>
+      <img src="https://substackcdn.com/image/fetch/$s_!XU5y!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F22485fdb-55c4-414b-bacb-6a0819912be8_2400x1260.png" alt="One Useful Thing Banner">
+    </figure>
+  </main>
+
+  <footer>
+    <p>本文譯自 Ethan Mollick 的 Substack 專欄 <em>One Useful Thing</em>。<br>
+    原文出處：<a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap" target="_blank" rel="noopener noreferrer">https://www.oneusefulthing.org/p/the-organizational-ai-gap</a></p>
+  </footer>
+
+</body>
+</html>
