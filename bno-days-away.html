@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BN(O) days away</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --soft-bg: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --input-line: #cbd5e1;
+  --brand: #0b4f35;
+  --brand-hover: #083d29;
+  --brand-soft: #eef7f3;
+  --bad: #b91c1c;
+  --bad-line: #fca5a5;
+  --bad-soft: #fef2f2;
+  --warn: #92400e;
+  --chart-area: rgba(11, 79, 53, 0.10);
+  --chart-area-bad: rgba(185, 28, 28, 0.10);
+}
+:root.dark {
+  color-scheme: dark;
+  --bg: #020617;
+  --card: #0f172a;
+  --soft-bg: #0b1120;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #1e293b;
+  --input-line: #334155;
+  --brand: #10b981;
+  --brand-hover: #059669;
+  --brand-soft: rgba(6, 78, 59, 0.35);
+  --bad: #f87171;
+  --bad-line: rgba(153, 27, 27, 0.8);
+  --bad-soft: rgba(69, 10, 10, 0.35);
+  --warn: #fcd34d;
+  --chart-area: rgba(52, 211, 153, 0.12);
+  --chart-area-bad: rgba(248, 113, 113, 0.14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --bg: #020617;
+    --card: #0f172a;
+    --soft-bg: #0b1120;
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --line: #1e293b;
+    --input-line: #334155;
+    --brand: #10b981;
+    --brand-hover: #059669;
+    --brand-soft: rgba(6, 78, 59, 0.35);
+    --bad: #f87171;
+    --bad-line: rgba(153, 27, 27, 0.8);
+    --bad-soft: rgba(69, 10, 10, 0.35);
+    --warn: #fcd34d;
+    --chart-area: rgba(52, 211, 153, 0.12);
+    --chart-area-bad: rgba(248, 113, 113, 0.14);
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+
+/* Header */
+header.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.2; }
+.sub { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Tabs */
+nav.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 6px;
+  margin-bottom: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+nav.tabs button {
+  padding: 9px 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+nav.tabs button:hover { color: var(--ink); }
+nav.tabs button.on {
+  background: #0b4f35;
+  color: #fff;
+}
+
+/* Cards & layout */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.card.problem { border-color: var(--bad-line); }
+h2 { margin: 0 0 6px; font-size: 1.08rem; font-weight: 600; }
+.hint { margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 680px) {
+  .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* KPI boxes */
+.kpi-label { font-size: 0.78rem; font-weight: 500; color: var(--muted); }
+.kpi-val { margin: 6px 0 4px; font-size: 1.85rem; font-weight: 700; line-height: 1.15; }
+.kpi-val.sm { font-size: 1.1rem; line-height: 1.35; }
+.kpi-val.md { font-size: 1.45rem; }
+.kpi-note { font-size: 0.78rem; color: var(--muted); margin: 0; }
+.bad { color: var(--bad); }
+.good { color: var(--brand); }
+.warn { color: var(--warn); }
+
+/* Forms */
+label { display: block; margin-bottom: 12px; min-width: 0; }
+label span { display: block; font-size: 0.84rem; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
+input, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.92rem;
+  padding: 10px 12px;
+  background: var(--soft-bg);
+  color: var(--ink);
+  border: 1px solid var(--input-line);
+  border-radius: 9px;
+}
+input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 44px; }
+textarea { resize: vertical; }
+
+button {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 15px;
+  min-height: 40px;
+  background: #0b4f35;
+  color: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { background: #083d29; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.plain {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--input-line);
+}
+button.plain:hover { background: var(--soft-bg); }
+button.danger { background: #b91c1c; color: #fff; }
+button.danger:hover { background: #991b1b; }
+button.danger-outline {
+  background: transparent;
+  color: var(--bad);
+  border: 1px solid var(--bad-line);
+}
+button.danger-outline:hover { background: var(--bad-soft); }
+button.sm { padding: 6px 11px; min-height: 34px; font-size: 0.8rem; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.between { justify-content: space-between; }
+
+/* Status toast */
+#statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+#statusBar.err { background: var(--bad-soft); border-color: var(--bad-line); color: var(--bad); }
+#statusBar[hidden] { display: none; }
+
+/* Preview box */
+.preview-box {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft-bg);
+  font-size: 0.85rem;
+}
+.preview-line { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.preview-sep { border-top: 1px solid var(--line); margin: 6px 0; }
+
+/* Trip rows */
+.trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.trip:first-child { padding-top: 0; }
+.trip:last-child { border-bottom: 0; padding-bottom: 0; }
+.trip-main { min-width: 0; }
+.trip-title { font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trip-meta { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.trip-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+/* Key date rows */
+.kv {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.kv:first-child { padding-top: 0; }
+.kv:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* Chart */
+.chart-wrap { width: 100%; overflow-x: auto; }
+.chart-svg { width: 100%; min-width: 420px; height: auto; display: block; }
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-limit { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0.85; }
+.chart-line { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line.bad { stroke: var(--bad); }
+.chart-area { fill: var(--chart-area); }
+.chart-area.bad { fill: var(--chart-area-bad); }
+.chart-txt { fill: var(--muted); font-size: 11px; }
+.chart-txt-bad { fill: var(--bad); font-size: 10.5px; font-weight: 600; }
+
+details {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 18px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+summary { font-weight: 600; color: var(--ink); cursor: pointer; }
+details ul { margin: 10px 0 0; padding-left: 18px; }
+details li + li { margin-top: 6px; }
+</style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>BN(O) days away</h1>
+      <p class="sub">Simple planning tool for BN(O) visa holders. Check GOV.UK before you apply.</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="plain sm" id="themeBtn" onclick="toggleTheme()">Dark</button>
+      <button type="button" class="sm" onclick="downloadCsv()">Download CSV</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" id="tab-start" onclick="tab('start')">Start</button>
+    <button type="button" id="tab-trips" onclick="tab('trips')">Trips</button>
+    <button type="button" id="tab-ilr" onclick="tab('ilr')">ILR</button>
+    <button type="button" id="tab-cit" onclick="tab('cit')">Citizenship</button>
+  </nav>
+
+  <div id="statusBar" hidden role="status" aria-live="polite">
+    <span id="statusText"></span>
+    <span class="row">
+      <button type="button" class="plain sm" id="undoBtn" hidden onclick="undo()">Undo</button>
+      <button type="button" class="plain sm" onclick="hideStatus()">Dismiss</button>
+    </span>
+  </div>
+
+  <!-- START -->
+  <section id="pane-start">
+    <div class="grid2">
+      <div class="card">
+        <div class="row between" style="margin-bottom:6px">
+          <h2 style="margin:0">Your BN(O) visa dates</h2>
+          <button type="button" class="plain sm" onclick="loadSample()">Try example</button>
+        </div>
+        <p class="hint">Used to estimate your 5-year ILR window and 6-year citizenship date.</p>
+        <div class="grid2">
+          <label><span>Visa granted</span><input type="date" id="grant" onchange="onDateChange()"></label>
+          <label><span>First entered UK</span><input type="date" id="entry" onchange="onDateChange()"></label>
+        </div>
+        <p id="dateWarn" class="bad" style="font-size:0.84rem;margin:0 0 10px" hidden></p>
+        <div class="row between" style="border-top:1px solid var(--line);padding-top:12px;margin-top:6px">
+          <span style="font-size:0.78rem;color:var(--muted)">Saved only in this browser.</span>
+          <span id="clearWrap">
+            <button type="button" class="danger-outline sm" onclick="showClearConfirm(true)">Clear everything</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Paste from Excel or upload CSV</h2>
+        <p class="hint">Columns: leave date, return date, note. First row is visa granted and UK entry. Replaces what is here (with Undo).</p>
+        <textarea id="paste" rows="5" class="mono" placeholder="16/02/2026,13/07/2026,Grant Date - UK Entry Date&#10;18/12/2026,03/01/2027,Christmas in Hong Kong"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button type="button" onclick="loadText($('paste').value)">Load pasted rows</button>
+          <input type="file" id="file" accept=".csv,.tsv,.txt" hidden onchange="loadFile(this)">
+          <button type="button" class="plain" onclick="$('file').click()">Upload CSV</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRIPS -->
+  <section id="pane-trips" hidden>
+    <div class="grid2" style="align-items:start">
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px">
+          <h2 style="margin:0" id="tripFormTitle">Add a trip</h2>
+          <button type="button" class="plain sm" id="cancelEditBtn" hidden onclick="cancelEdit()">Cancel</button>
+        </div>
+        <div class="grid2">
+          <label><span>Leave UK</span><input type="date" id="dep" oninput="preview()"></label>
+          <label><span>Land back</span><input type="date" id="ret" oninput="preview()"></label>
+        </div>
+        <label><span>Note (optional)</span><input type="text" id="notes" placeholder="Friend's wedding" oninput="preview()"></label>
+        <div id="preview" aria-live="polite"></div>
+        <button type="button" style="width:100%" id="saveTripBtn" onclick="saveTrip()">Save trip</button>
+      </div>
+
+      <div class="card">
+        <div class="row between" style="margin-bottom:10px">
+          <h2 style="margin:0">Your trips</h2>
+          <span class="mono" style="font-size:0.78rem;color:var(--muted)" id="tripSummary"></span>
+        </div>
+        <div id="rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ILR -->
+  <section id="pane-ilr" hidden></section>
+
+  <!-- CITIZENSHIP -->
+  <section id="pane-cit" hidden></section>
+
+  <details>
+    <summary>Quick notes before you rely on this</summary>
+    <ul>
+      <li>Keep a few days spare for safety.</li>
+      <li>Departure and return days don't count as absences — only full days outside the UK.</li>
+      <li>Trips to Ireland count as outside the UK; Jersey, Guernsey, and the Isle of Man don't.</li>
+      <li>Only absences are checked here, not English, Life in the UK, or good character.</li>
+      <li>Saved in this browser only — download a CSV backup now and then. Not immigration advice.</li>
+    </ul>
+  </details>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const MS_DAY = 86400000;
+const STORE_KEY = "bno-planner";
+const THEME_KEY = "bno-days-theme";
+
+let trips = [];
+let citAppOverride = "";
+let editingIdx = -1;
+let previous = null;
+let chartHoverIdx = null;
+let lastChartData = null;
+
+// --- Pure UTC & leap-year-safe date helpers ---
+function isIso(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+function toDay(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / MS_DAY);
+}
+function fromDay(day) {
+  const dt = new Date(day * MS_DAY);
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+}
+function addDays(iso, n) { return fromDay(toDay(iso) + n); }
+function gap(a, b) { return toDay(b) - toDay(a); }
+function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+function addYears(iso, years) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const ty = y + years;
+  const td = (m === 2 && d === 29 && !isLeap(ty)) ? 28 : d;
+  return `${ty}-${String(m).padStart(2, "0")}-${String(td).padStart(2, "0")}`;
+}
+function uk(iso) {
+  if (!iso || !isIso(iso)) return "";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function tripDays(depart, ret) {
+  if (!isIso(depart) || !isIso(ret) || ret < depart) return 0;
+  return Math.max(0, gap(depart, ret) - 1);
+}
+
+// --- Flexible CSV/TSV parser (multiline safe) ---
+const MONTHS = { jan:1, january:1, feb:2, february:2, mar:3, march:3, apr:4, april:4, may:5, jun:6, june:6, jul:7, july:7, aug:8, august:8, sep:9, sept:9, september:9, oct:10, october:10, nov:11, november:11, dec:12, december:12 };
+function parseDate(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return null;
+  let m, y, mo, d;
+  if ((m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2})$/))) { d = +m[1]; mo = +m[2]; y = +m[3] >= 70 ? 1900 + +m[3] : 2000 + +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/))) { d = +m[1]; mo = MONTHS[m[2].toLowerCase()] || 0; y = +m[3]; }
+  else return null;
+  if (!mo || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const iso = `${String(y).padStart(4, "0")}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  return isIso(iso) ? iso : null;
+}
+function parseRows(input) {
+  const text = String(input || "").replace(/^\uFEFF/, "");
+  const first = text.split(/\r?\n/)[0] || "";
+  const delim = first.includes("\t") && !first.includes(",") ? "\t" : ",";
+  const rows = [];
+  let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === delim || (delim === "," && c === "\t")) { row.push(field.trim()); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field.trim());
+      if (row.some(Boolean)) rows.push(row);
+      row = []; field = "";
+    } else field += c;
+  }
+  row.push(field.trim());
+  if (row.some(Boolean)) rows.push(row);
+  return rows;
+}
+
+// --- State & Undo ---
+const snap = () => JSON.stringify({ g: $("grant").value, e: $("entry").value, citApp: citAppOverride, trips });
+function restore(s) {
+  const d = JSON.parse(s);
+  $("grant").value = d.g || "";
+  $("entry").value = d.e || "";
+  citAppOverride = d.citApp || "";
+  trips = Array.isArray(d.trips) ? d.trips : [];
+}
+function showStatus(msg, isErr) {
+  $("statusText").textContent = msg;
+  $("statusBar").className = isErr ? "err" : "";
+  $("statusBar").hidden = false;
+}
+function hideStatus() { $("statusBar").hidden = true; }
+function remember(msg) {
+  previous = snap();
+  $("undoBtn").hidden = false;
+  showStatus(msg, false);
+}
+function undo() {
+  if (!previous) return;
+  restore(previous);
+  previous = null;
+  $("undoBtn").hidden = true;
+  cancelEdit();
+  showStatus("Undone.", false);
+  render();
+}
+function persist() {
+  try { localStorage.setItem(STORE_KEY, snap()); } catch (_) {}
+}
+
+// --- Policy calculations ---
+function calc(list) {
+  const g = $("grant").value;
+  const e = $("entry").value;
+  if (!isIso(g) || !isIso(e) || e < g) return null;
+
+  const away = new Set();
+  const gDay = toDay(g), eDay = toDay(e);
+  for (let d = gDay; d < eDay; d++) away.add(d);
+
+  const sorted = [...list].sort((a, b) => a.depart.localeCompare(b.depart));
+  const overlaps = new Set();
+  for (let i = 0; i < sorted.length; i++) {
+    const t = sorted[i];
+    if (isIso(t.depart) && isIso(t.ret) && t.ret > t.depart) {
+      const a = toDay(t.depart) + 1, b = toDay(t.ret);
+      for (let d = a; d < b; d++) away.add(d);
+    }
+    for (let j = i + 1; j < sorted.length; j++) {
+      const u = sorted[j];
+      if (u.depart < t.ret && u.ret > t.depart) {
+        overlaps.add(`${t.depart}|${t.ret}|${t.notes || ""}`);
+        overlaps.add(`${u.depart}|${u.ret}|${u.notes || ""}`);
+      } else break;
+    }
+  }
+
+  const fiveEndIso = addYears(g, 5);
+  const ilrEarliest = addDays(fiveEndIso, -28);
+  const app = isIso(citAppOverride) ? citAppOverride : addYears(g, 6);
+  const citStart = addDays(addYears(app, -5), 1);
+  const citFinalStart = addDays(addYears(app, -1), 1);
+
+  let minDay = Math.min(gDay, toDay(citStart));
+  let maxDay = Math.max(toDay(addDays(fiveEndIso, 28)), toDay(addDays(app, 366)));
+  for (const t of sorted) {
+    if (isIso(t.depart)) minDay = Math.min(minDay, toDay(t.depart));
+    if (isIso(t.ret)) maxDay = Math.max(maxDay, toDay(t.ret));
+  }
+  const span = Math.max(0, maxDay - minDay + 1);
+  const prefix = new Int32Array(span + 1);
+  for (let i = 0; i < span; i++) prefix[i + 1] = prefix[i] + (away.has(minDay + i) ? 1 : 0);
+  const count = (a, b) => {
+    const lo = Math.max(minDay, a), hi = Math.min(maxDay, b);
+    return hi < lo ? 0 : prefix[hi - minDay + 1] - prefix[lo - minDay];
+  };
+
+  // Rolling 12m peak inside [g, fiveEnd - 1]
+  const endDay = toDay(fiveEndIso);
+  let max = 0, peakStart = gDay, peakEnd = Math.min(endDay, toDay(addYears(g, 1)) - 1);
+  for (let d = gDay; d <= endDay; d++) {
+    const dIso = fromDay(d);
+    const wStart = Math.max(gDay, toDay(addYears(dIso, -1)) + 1);
+    const c = count(wStart, d);
+    if (c > max) { max = c; peakStart = wStart; peakEnd = d; }
+  }
+
+  // Chart series (every 10 days + trip boundaries + peak)
+  const ptsSet = new Set([gDay, endDay, peakEnd]);
+  for (let d = gDay; d <= endDay; d += 10) ptsSet.add(d);
+  for (const t of sorted) {
+    if (!isIso(t.depart) || !isIso(t.ret)) continue;
+    const a = toDay(t.depart), b = toDay(t.ret);
+    if (a >= gDay && a <= endDay) ptsSet.add(a);
+    if (b >= gDay && b <= endDay) ptsSet.add(b);
+    if (b - 1 >= gDay && b - 1 <= endDay) ptsSet.add(b - 1);
+  }
+  if (eDay - 1 >= gDay && eDay - 1 <= endDay) ptsSet.add(eDay - 1);
+  if (eDay >= gDay && eDay <= endDay) ptsSet.add(eDay);
+  const series = [...ptsSet].sort((a, b) => a - b).map(d => {
+    const wStart = Math.max(gDay, toDay(addYears(fromDay(d), -1)) + 1);
+    return { date: fromDay(d), day: d, count: count(wStart, d) };
+  });
+
+  const appDay = toDay(app);
+  const citStartDay = toDay(citStart);
+  const total = count(citStartDay, appDay - 1);
+  const last = count(toDay(citFinalStart), appDay - 1);
+  const present = !away.has(citStartDay);
+  const early = app < addYears(ilrEarliest, 1);
+  const ok = total <= 450 && last <= 90 && present && !early;
+
+  let safeDate = null;
+  if (!ok) {
+    const searchFrom = Math.max(appDay, toDay(addYears(ilrEarliest, 1)));
+    for (let d = searchFrom; d <= searchFrom + 365; d++) {
+      const cIso = fromDay(d);
+      const aDay = toDay(addDays(addYears(cIso, -5), 1));
+      const fDay = toDay(addDays(addYears(cIso, -1), 1));
+      if (!away.has(aDay) && !away.has(d) && count(aDay, d - 1) <= 450 && count(fDay, d - 1) <= 90) {
+        safeDate = cIso;
+        break;
+      }
+    }
+  }
+
+  return {
+    g, e, preGap: Math.max(0, eDay - gDay),
+    max, peakStart: fromDay(peakStart), peakEnd: fromDay(peakEnd),
+    ilrEarliest, fiveEndIso, series,
+    app, citStart, total, last, present, early, ok, safeDate, overlaps
+  };
+}
+
+// --- Tabs & rendering ---
+function tab(name) {
+  for (const n of ["start", "trips", "ilr", "cit"]) {
+    $("pane-" + n).hidden = n !== name;
+    $("tab-" + n).className = n === name ? "on" : "";
+    $("tab-" + n).setAttribute("aria-pressed", String(n === name));
+  }
+}
+
+function renderChart(f) {
+  const s = f.series;
+  if (s.length < 2) return "";
+  const W = 740, H = 220, P = { t: 22, r: 16, b: 30, l: 38 };
+  const iW = W - P.l - P.r, iH = H - P.t - P.b;
+  const minD = s[0].day, maxD = s[s.length - 1].day, span = Math.max(1, maxD - minD);
+  const topY = Math.max(200, Math.ceil((Math.max(f.max, 180) + 20) / 30) * 30);
+  const xOf = d => P.l + ((d - minD) / span) * iW;
+  const yOf = v => P.t + iH - (v / topY) * iH;
+
+  const coords = s.map(pt => ({ x: xOf(pt.day), y: yOf(pt.count), pt }));
+  const lineD = coords.map((c, i) => `${i ? "L" : "M"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+  const baseY = P.t + iH;
+  const areaD = `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${baseY.toFixed(1)} L ${coords[0].x.toFixed(1)} ${baseY.toFixed(1)} Z`;
+  const limitY = yOf(180);
+  const peakPt = coords.find(c => c.pt.date === f.peakEnd) || coords[0];
+
+  lastChartData = { W, coords, topY, limitY, P, iH, peakPt, isBad: f.max > 180 };
+
+  let grids = "";
+  for (let v = 0; v <= topY; v += 60) {
+    const y = yOf(v).toFixed(1);
+    grids += `<line class="chart-grid" x1="${P.l}" x2="${W - P.r}" y1="${y}" y2="${y}"></line><text class="chart-txt mono" x="${P.l - 7}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${v}</text>`;
+  }
+  const step = Math.max(1, Math.floor((coords.length - 1) / 5));
+  let xs = "";
+  for (let i = 0; i < coords.length; i += step) {
+    xs += `<text class="chart-txt mono" x="${coords[i].x.toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : "middle"}">${coords[i].pt.date.slice(0, 7)}</text>`;
+  }
+  const last = coords[coords.length - 1];
+  xs += `<text class="chart-txt mono" x="${last.x.toFixed(1)}" y="${H - 8}" text-anchor="end">${last.pt.date.slice(0, 7)}</text>`;
+
+  const badCls = f.max > 180 ? " bad" : "";
+  return `
+    <div class="row between" style="margin-bottom:8px;font-size:0.84rem">
+      <span id="chartLabel" style="color:var(--muted)">Peak ending <strong class="mono" style="color:var(--ink)">${uk(peakPt.pt.date)}</strong></span>
+      <strong id="chartVal" class="mono ${peakPt.pt.count > 180 ? "bad" : "good"}">${peakPt.pt.count} / 180 days</strong>
+    </div>
+    <div class="chart-wrap">
+      <svg id="chartSvg" class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Rolling 12-month absences chart" onmousemove="hoverChart(event)" onmouseleave="leaveChart()">
+        ${grids}
+        <line class="chart-limit" x1="${P.l}" x2="${W - P.r}" y1="${limitY.toFixed(1)}" y2="${limitY.toFixed(1)}"></line>
+        <text class="chart-txt-bad mono" x="${W - P.r}" y="${(limitY - 5).toFixed(1)}" text-anchor="end">180-day limit</text>
+        <path class="chart-area${badCls}" d="${areaD}"></path>
+        <path class="chart-line${badCls}" d="${lineD}"></path>
+        ${xs}
+        <g id="chartCursor">
+          <line x1="${peakPt.x.toFixed(1)}" x2="${peakPt.x.toFixed(1)}" y1="${P.t}" y2="${baseY}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+          <circle cx="${peakPt.x.toFixed(1)}" cy="${peakPt.y.toFixed(1)}" r="4.5" fill="${peakPt.pt.count > 180 ? "var(--bad)" : "var(--brand)"}" stroke="var(--card)" stroke-width="2"></circle>
+        </g>
+      </svg>
+    </div>`;
+}
+function updateCursor(c, prefixText) {
+  if (!lastChartData) return;
+  const g = $("chartCursor");
+  if (!g) return;
+  const baseY = lastChartData.P.t + lastChartData.iH;
+  g.innerHTML = `<line x1="${c.x.toFixed(1)}" x2="${c.x.toFixed(1)}" y1="${lastChartData.P.t}" y2="${baseY}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="${c.pt.count > 180 ? "var(--bad)" : "var(--brand)"}" stroke="var(--card)" stroke-width="2"></circle>`;
+  $("chartLabel").innerHTML = `${prefixText} <strong class="mono" style="color:var(--ink)">${uk(c.pt.date)}</strong>`;
+  $("chartVal").textContent = `${c.pt.count} / 180 days`;
+  $("chartVal").className = `mono ${c.pt.count > 180 ? "bad" : "good"}`;
+}
+function hoverChart(e) {
+  if (!lastChartData) return;
+  const svg = $("chartSvg");
+  const rect = svg.getBoundingClientRect();
+  const relX = ((e.clientX - rect.left) / rect.width) * lastChartData.W;
+  let best = 0, dist = Infinity;
+  for (let i = 0; i < lastChartData.coords.length; i++) {
+    const d = Math.abs(lastChartData.coords[i].x - relX);
+    if (d < dist) { dist = d; best = i; }
+  }
+  updateCursor(lastChartData.coords[best], "Rolling 12m ending");
+}
+function leaveChart() {
+  if (lastChartData) updateCursor(lastChartData.peakPt, "Peak ending");
+}
+
+function render() {
+  const g = $("grant").value, e = $("entry").value;
+  const warn = $("dateWarn");
+  if (g && e && e < g) {
+    warn.textContent = "First UK entry should be on or after your visa grant date.";
+    warn.hidden = false;
+  } else warn.hidden = true;
+
+  const f = calc(trips);
+
+  // Trips list
+  const totalTripDays = trips.reduce((acc, t) => acc + tripDays(t.depart, t.ret), 0);
+  $("tripSummary").textContent = `${trips.length} trip${trips.length === 1 ? "" : "s"} · ${totalTripDays} days away`;
+  $("rows").innerHTML = trips.length
+    ? trips.map((t, i) => {
+        const d = tripDays(t.depart, t.ret);
+        const ov = f && f.overlaps.has(`${t.depart}|${t.ret}|${t.notes || ""}`);
+        return `<div class="trip">
+          <div class="trip-main">
+            <div class="trip-title">${esc(t.notes || "Trip")}</div>
+            <div class="trip-meta mono">${uk(t.depart)} – ${uk(t.ret)} · ${d} day${d === 1 ? "" : "s"} away</div>
+            ${ov ? `<div class="warn" style="font-size:0.76rem;margin-top:2px">Overlaps another trip (counted once)</div>` : ""}
+          </div>
+          <div class="trip-actions">
+            <button type="button" class="plain sm" onclick="editTrip(${i})">Edit</button>
+            <button type="button" class="danger-outline sm" onclick="removeTrip(${i})">Delete</button>
+          </div>
+        </div>`;
+      }).join("")
+    : `<p class="hint" style="margin:0;padding:12px 0;text-align:center">No trips yet.</p>`;
+
+  if (!f) {
+    const empty = `<div class="card" style="text-align:center;padding:32px 20px"><h2>Add your visa dates first</h2><p class="hint" style="margin-bottom:16px">Enter your BN(O) visa grant date and first UK entry date on the Start tab.</p><button type="button" onclick="tab('start')">Go to Start</button></div>`;
+    $("pane-ilr").innerHTML = empty;
+    $("pane-cit").innerHTML = empty;
+    preview();
+    persist();
+    return;
+  }
+
+  // ILR pane
+  const spare = 180 - f.max;
+  const over = spare < 0;
+  $("pane-ilr").innerHTML = `
+    <div class="grid3">
+      <div class="card${over ? " problem" : ""}">
+        <div class="kpi-label">${over ? "Over the 180-day limit by" : "ILR days spare"}</div>
+        <div class="kpi-val mono${over ? " bad" : ""}">${Math.abs(spare)} days</div>
+        <p class="kpi-note mono">Busiest 12m: ${f.max} of 180</p>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Busiest 12-month window</div>
+        <div class="kpi-val sm mono">${uk(f.peakStart)} – ${uk(f.peakEnd)}</div>
+        <p class="kpi-note">${f.preGap > 0 ? `Includes ${f.preGap}d between grant and entry` : "Rolling 12-month peak"}</p>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Earliest ILR application</div>
+        <div class="kpi-val md mono">${uk(f.ilrEarliest)}</div>
+        <p class="kpi-note">28 days before 5 years from ${uk(f.g)}</p>
+      </div>
+    </div>
+    ${f.preGap > 180 ? `<div class="card problem"><strong class="bad">Heads up:</strong> There are <span class="mono">${f.preGap}</span> days between visa grant (${uk(f.g)}) and first entry (${uk(f.e)}). Going over 180 days before arriving normally breaks your first 12 months.</div>` : ""}
+    <div class="card">
+      <h2>Rolling 12-month absences</h2>
+      <p class="hint">Hover to see when older trips drop off and free up days.</p>
+      ${renderChart(f)}
+    </div>
+    <div class="card">
+      <div class="kv"><span><strong>English test</strong> (B1 now, B2 expected ~2028)</span><span class="mono">${uk(addYears(f.ilrEarliest, -2))} – ${uk(f.ilrEarliest)}</span></div>
+      <div class="kv"><span><strong>Life in the UK test</strong> (never expires)</span><span class="mono">Any time before ${uk(f.ilrEarliest)}</span></div>
+    </div>`;
+
+  // Citizenship pane
+  $("pane-cit").innerHTML = `
+    <div class="card${f.ok ? "" : " problem"}">
+      <div class="row between" style="gap:16px">
+        <div>
+          <h2 class="${f.ok ? "good" : "bad"}">${f.ok ? "Citizenship absences look fine" : "Citizenship needs a closer look"}</h2>
+          <p class="hint" style="margin:0">Assuming you apply on <strong class="mono">${uk(f.app)}</strong> (6 years after grant by default).</p>
+        </div>
+        <div class="row" style="align-items:flex-end">
+          <label style="margin:0"><span>Check another date</span><input type="date" id="citAppInput" value="${f.app}" onchange="setCitDate(this.value)" style="min-height:38px;padding:6px 10px"></label>
+          ${!f.ok && f.safeDate ? `<button type="button" class="sm" onclick="setCitDate('${f.safeDate}')">Use safe date (${uk(f.safeDate)})</button>` : ""}
+        </div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="card${f.total > 450 ? " problem" : ""}">
+        <div class="kpi-label">Days away in 5 years</div>
+        <div class="kpi-val mono${f.total > 450 ? " bad" : ""}">${f.total} / 450</div>
+        <p class="kpi-note">${f.total > 450 && f.total <= 480 ? "Slightly over — up to 480 is normally fine." : `${uk(f.citStart)} to before ${uk(f.app)}.`}</p>
+      </div>
+      <div class="card${f.last > 90 ? " problem" : ""}">
+        <div class="kpi-label">Days away in final year</div>
+        <div class="kpi-val mono${f.last > 90 ? " bad" : ""}">${f.last} / 90</div>
+        <p class="kpi-note">${f.last > 90 && f.last <= 100 ? "Slightly over — up to 100 is normally fine." : `12 months before ${uk(f.app)}.`}</p>
+      </div>
+      <div class="card${f.present ? "" : " problem"}">
+        <div class="kpi-label">${f.present ? "Be in the UK on" : "Abroad on start date"}</div>
+        <div class="kpi-val md mono${f.present ? "" : " bad"}">${uk(f.citStart)}</div>
+        <p class="kpi-note">${f.present ? "Leaving or landing counts as being here." : "Usually easiest to apply a bit later instead."}</p>
+      </div>
+    </div>
+    ${f.early ? `<div class="card problem"><strong class="bad">Too early:</strong> You generally need to hold ILR for 12 months before applying.</div>` : ""}
+    <p class="hint" style="margin:6px 4px 0">Rough guide: you generally need to hold ILR for 12 months from when it's granted. Your Life in the UK pass and any B1+ English test accepted for ILR can both be reused for citizenship.</p>`;
+
+  preview();
+  persist();
+}
+
+function onDateChange() {
+  render();
+}
+function setCitDate(iso) {
+  if (!isIso(iso)) return;
+  citAppOverride = iso;
+  showStatus(`Checking citizenship date ${uk(iso)}.`, false);
+  render();
+}
+
+function preview() {
+  const depart = $("dep").value, ret = $("ret").value;
+  const out = $("preview");
+  out.innerHTML = "";
+  if (!depart || !ret) return;
+  if (ret < depart) {
+    out.innerHTML = `<div class="preview-box bad">Return date must be on or after your departure date.</div>`;
+    return;
+  }
+  const d = tripDays(depart, ret);
+  const simList = editingIdx >= 0
+    ? trips.map((t, i) => i === editingIdx ? { depart, ret, notes: $("notes").value.trim() } : t)
+    : [...trips, { depart, ret, notes: $("notes").value.trim() }];
+  const f = calc(simList);
+  out.innerHTML = `<div class="preview-box">
+    <div class="preview-line"><span>This trip</span><strong class="mono">${d} day${d === 1 ? "" : "s"} away</strong></div>
+    ${f ? `
+      <div class="preview-sep"></div>
+      <div class="preview-line"><span style="color:var(--muted)">ILR busiest 12 months</span><strong class="mono${f.max > 180 ? " bad" : ""}">${f.max} / 180${f.max > 180 ? " (over)" : ""}</strong></div>
+      <div class="preview-line"><span style="color:var(--muted)">Citizenship 5-year total</span><strong class="mono${f.total > 450 ? " bad" : ""}">${f.total} / 450</strong></div>
+      <div class="preview-line"><span style="color:var(--muted)">Citizenship final year</span><strong class="mono${f.last > 90 ? " bad" : ""}">${f.last} / 90</strong></div>
+      ${!f.present ? `<div class="bad" style="margin-top:6px;font-size:0.8rem">Puts you abroad on ${uk(f.citStart)} (citizenship start date).</div>` : ""}
+    ` : ""}
+  </div>`;
+}
+
+function saveTrip() {
+  const depart = $("dep").value, ret = $("ret").value, notes = $("notes").value.trim();
+  if (!isIso(depart) || !isIso(ret) || ret < depart) {
+    $("preview").innerHTML = `<div class="preview-box bad">Enter both dates, with return on or after departure.</div>`;
+    return;
+  }
+  if (editingIdx >= 0) {
+    remember("Trip updated.");
+    trips[editingIdx] = { depart, ret, notes };
+    cancelEdit();
+  } else {
+    remember("Trip saved.");
+    trips.push({ depart, ret, notes });
+    $("dep").value = $("ret").value = $("notes").value = "";
+  }
+  trips.sort((a, b) => a.depart.localeCompare(b.depart));
+  render();
+}
+function editTrip(i) {
+  const t = trips[i];
+  if (!t) return;
+  editingIdx = i;
+  $("dep").value = t.depart;
+  $("ret").value = t.ret;
+  $("notes").value = t.notes || "";
+  $("tripFormTitle").textContent = "Edit trip";
+  $("saveTripBtn").textContent = "Save changes";
+  $("cancelEditBtn").hidden = false;
+  preview();
+  $("dep").focus();
+}
+function cancelEdit() {
+  editingIdx = -1;
+  $("dep").value = $("ret").value = $("notes").value = "";
+  $("tripFormTitle").textContent = "Add a trip";
+  $("saveTripBtn").textContent = "Save trip";
+  $("cancelEditBtn").hidden = true;
+  preview();
+}
+function removeTrip(i) {
+  remember("Trip deleted.");
+  if (editingIdx === i) cancelEdit();
+  trips.splice(i, 1);
+  render();
+}
+
+function showClearConfirm(show) {
+  $("clearWrap").innerHTML = show
+    ? `<span class="row"><button type="button" class="plain sm" onclick="showClearConfirm(false)">Cancel</button><button type="button" class="danger sm" onclick="clearAll()">Confirm</button></span>`
+    : `<button type="button" class="danger-outline sm" onclick="showClearConfirm(true)">Clear everything</button>`;
+}
+function clearAll() {
+  remember("Everything cleared.");
+  $("grant").value = $("entry").value = $("paste").value = "";
+  citAppOverride = "";
+  trips = [];
+  cancelEdit();
+  showClearConfirm(false);
+  render();
+}
+
+function loadSample() {
+  remember("Loaded example BN(O) dates and trips.");
+  $("grant").value = "2026-02-16";
+  $("entry").value = "2026-07-13";
+  citAppOverride = "";
+  trips = [
+    { depart: "2026-12-18", ret: "2027-01-03", notes: "Christmas in Hong Kong" },
+    { depart: "2027-08-10", ret: "2027-08-22", notes: "Summer holiday" },
+    { depart: "2028-07-05", ret: "2028-07-28", notes: "Family visit" },
+  ];
+  cancelEdit();
+  render();
+  tab("ilr");
+}
+
+function loadText(text) {
+  const rows = parseRows(text);
+  if (!rows.length) { showStatus("No rows found.", true); return; }
+  if (/date|depart|grant|leave/i.test(rows[0][0] || "")) rows.shift();
+  if (!rows.length) { showStatus("Only a header row was found.", true); return; }
+  const bad = [];
+  const parsed = rows.map((cols, idx) => {
+    const a = parseDate(cols[0]), b = parseDate(cols[1]);
+    if (!a || !b || (idx > 0 && b < a)) bad.push(idx + 1);
+    return { depart: a, ret: b, notes: cols.slice(2).filter(Boolean).join(", ") };
+  });
+  if (bad.length) {
+    showStatus(`Nothing imported. Check row ${bad.join(", ")} (use DD/MM/YYYY with return on or after departure).`, true);
+    return;
+  }
+  remember(`Imported ${parsed.length - 1} trip${parsed.length - 1 === 1 ? "" : "s"}.`);
+  const base = parsed.shift();
+  $("grant").value = base.depart;
+  $("entry").value = base.ret;
+  citAppOverride = "";
+  trips = parsed.sort((a, b) => a.depart.localeCompare(b.depart));
+  cancelEdit();
+  render();
+  tab("ilr");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function loadFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => { loadText(r.result); input.value = ""; };
+  r.readAsText(file);
+}
+
+function downloadCsv() {
+  const q = s => /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  const csv = [
+    "Grant Date,UK Entry Date,Notes",
+    `${uk($("grant").value)},${uk($("entry").value)},Grant - Entry`,
+    ...trips.map(t => `${uk(t.depart)},${uk(t.ret)},${q(t.notes || "")}`)
+  ].join("\n");
+  const name = "bno-absences.csv";
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showStatus("Downloaded bno-absences.csv.", false);
+  };
+  const phone = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  const file = phone && typeof File === "function" ? new File([csv], name, { type: "text/csv" }) : null;
+  if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ files: [file] }).catch(e => { if (e.name !== "AbortError") save(); });
+  } else save();
+}
+
+// --- Theme ---
+function applyTheme(mode) {
+  const root = document.documentElement;
+  root.classList.remove("light", "dark");
+  if (mode === "dark") root.classList.add("dark");
+  if (mode === "light") root.classList.add("light");
+  const isDark = mode === "dark" || (!mode && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  $("themeBtn").textContent = isDark ? "Light" : "Dark";
+}
+function toggleTheme() {
+  const currentlyDark = $("themeBtn").textContent === "Light";
+  const next = currentlyDark ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  applyTheme(next);
+}
+
+// --- Boot ---
+try { applyTheme(localStorage.getItem(THEME_KEY) || ""); } catch (_) { applyTheme(""); }
+try { const saved = localStorage.getItem(STORE_KEY); if (saved) restore(saved); } catch (_) {}
+render();
+tab($("grant").value ? "ilr" : "start");
+</script>
+</body>
+</html>
