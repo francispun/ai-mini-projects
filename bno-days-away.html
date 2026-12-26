@@ -340,7 +340,7 @@ details li + li { margin-top: 6px; }
       <div class="card">
         <h2>Paste from Excel or upload CSV</h2>
         <p class="hint">Columns: leave date, return date, note. First row is visa granted and UK entry. Replaces what is here (with Undo).</p>
-        <textarea id="paste" rows="5" class="mono" placeholder="16/02/2026,13/07/2026,Grant Date - UK Entry Date&#10;18/12/2026,03/01/2027,Christmas in Hong Kong"></textarea>
+        <textarea id="paste" rows="5" class="mono" placeholder="31/01/2026,01/04/2026,Grant Date - UK Entry Date&#10;18/12/2026,03/01/2027,Christmas in Hong Kong"></textarea>
         <div class="row" style="margin-top:10px">
           <button type="button" onclick="loadText($('paste').value)">Load pasted rows</button>
           <input type="file" id="file" accept=".csv,.tsv,.txt" hidden onchange="loadFile(this)">
