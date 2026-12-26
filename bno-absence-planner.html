@@ -2,8 +2,8 @@
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BN(O) days away</title>
 <style>
-:root{color-scheme:light dark;--bg:#eef1f6;--card:#fff;--ink:#182038;--soft:#5b6478;--line:#d8dde8;--brand:#6d1f32;--good:#19704a;--bad:#b3261e}
-@media(prefers-color-scheme:dark){:root{--bg:#121626;--card:#1c2236;--ink:#eef0f7;--soft:#a9b1c6;--line:#343c55;--brand:#a83a55;--good:#62c99a;--bad:#ff8a80}}
+:root{color-scheme:light dark;--bg:#f3f1ea;--card:#fff;--ink:#182038;--soft:#5b6478;--line:#d8dde8;--brand:#004225;--good:#19704a;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101814;--card:#19241e;--ink:#eef0f7;--soft:#a9b1c6;--line:#343c55;--brand:#1d6b47;--good:#62c99a;--bad:#ff8a80}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{max-width:620px;margin:auto;padding:16px}h1{font-size:1.3rem;margin:4px 0 14px}h2{font-size:1.1rem;margin:28px 0 8px}
 .card,details{background:var(--card);border-radius:14px;padding:16px;margin-bottom:10px}
@@ -15,6 +15,12 @@ button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 16px
 button.plain{background:none;color:var(--ink);border:1px solid var(--line)}
 .trip{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.trip:last-child{border:0}
 small{color:var(--soft)}summary{font-weight:600;cursor:pointer}.good{color:var(--good)}.bad{color:var(--bad)}:focus-visible{outline:3px solid #e8a317}
+#hero{background:var(--brand)}
+h1,h2{color:var(--brand)}@media(prefers-color-scheme:dark){h1,h2{color:#8fd0ad}}
+button.clear{background:#b3261e;color:#fff}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;min-height:48px}
+@media(max-width:500px){.card.two,.card .two{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main>
 <h1>BN(O) days away</h1>
 <p><small>Absence rules checked on 26/12/2026. They may have changed since, so check GOV.UK before you apply.</small></p>
@@ -40,13 +46,14 @@ small{color:var(--soft)}summary{font-weight:600;cursor:pointer}.good{color:var(-
 <p id="preview" aria-live="polite"></p><button onclick="addTrip()">Save trip</button></div></section>
 
 <h2>Your trips</h2>
+<p><button class="clear" onclick="clearAll()">Clear everything</button></p>
 <div class="card" id="rows"></div>
 <p><span id="status" aria-live="polite"></span> <button class="plain" id="undo" hidden onclick="undo()">Undo</button></p>
 
 
 <details><summary>Citizenship date and backup</summary>
 <label>Planned application date (blank means 6 years after visa grant)<input type="date" id="apply" onchange="render()"></label>
-<button class="plain" onclick="download()">Download CSV backup</button> <button class="plain" onclick="clearTrips()">Delete all trips</button></details>
+<button class="plain" onclick="download()">Download CSV backup</button></details>
 
 <h2>Before you rely on this</h2>
 <div class="card"><ul>
@@ -152,7 +159,11 @@ function addTrip() {
   render();
 }
 function removeTrip(i) { remember("Trip deleted."); trips.splice(i,1); render(); }
-function clearTrips() { remember("All trips deleted."); trips = []; render(); }
+function clearAll() {
+  remember("Everything cleared.");
+  for (const id of ["grant","entry","apply","dep","ret","notes","paste"]) $(id).value = "";
+  trips = []; render();
+}
 function load(text) {
   const rows = text.replace(/^\uFEFF/, "").split(/\r?\n/).map((l,i) => ({n:i+1, p:cells(l)})).filter(r => r.p.some(Boolean));
   if (rows.length && /date|depart/i.test(rows[0].p[0])) rows.shift();
