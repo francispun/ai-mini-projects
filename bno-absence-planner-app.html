@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BN(O) days away</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f1ea;--card:#fff;--ink:#182038;--soft:#5b6478;--line:#d8dde8;--brand:#004225;--good:#19704a;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#101814;--card:#19241e;--ink:#eef0f7;--soft:#a9b1c6;--line:#343c55;--brand:#1d6b47;--good:#62c99a;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px}h1{font-size:1.3rem;margin:4px 0 14px}h2{font-size:1.1rem;margin:28px 0 8px}
+.card,details{background:var(--card);border-radius:14px;padding:16px;margin-bottom:10px}
+#hero b.big{display:block;font-size:2.6rem;line-height:1.15}
+.bar{height:12px;border-radius:9px;background:#ffffff40;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:.9rem;color:var(--soft)}
+input,textarea{display:block;width:100%;min-width:0;font:inherit;padding:11px;margin:3px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 16px;background:var(--brand);color:#fff;cursor:pointer}
+button.plain{background:none;color:var(--ink);border:1px solid var(--line)}
+.trip{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.trip:last-child{border:0}
+small{color:var(--soft)}summary{font-weight:600;cursor:pointer}.good{color:var(--good)}.bad{color:var(--bad)}:focus-visible{outline:3px solid #e8a317}
+h1,h2{color:var(--brand)}@media(prefers-color-scheme:dark){h1,h2{color:#8fd0ad}}
+button.clear{background:#b3261e;color:#fff}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;min-height:48px}
+@media(max-width:500px){.card.two,.card .two{grid-template-columns:minmax(0,1fr)}}
+.keydate{margin-top:14px;padding:12px 14px;border:2px solid var(--brand);border-left-width:8px;border-radius:10px}
+.keydate span{display:block;font-weight:600}.keydate strong{display:block;font-size:1.7rem}
+.keydate p{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
+.keydate.problem{border-color:var(--bad)}
+#hero .keydate{margin-top:0}
+main{padding:20px 16px 40px}h1{margin:0 0 4px}h1+p{margin:0 0 20px}h2{margin:32px 0 12px}
+.card,details{padding:16px;margin:0 0 12px}
+.keydate{margin:12px 0 0;padding:14px 16px}.card>.keydate:first-child,#preview .keydate{margin-top:0}
+.two{gap:12px}label{margin:0 0 12px}input,textarea{margin:6px 0 0}
+#paste{margin:0 0 12px}#file{margin:12px 0 0}details label{margin-top:16px}summary+p,.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+button{min-height:46px}.trip{padding:12px 0}.trip:first-child{padding-top:0}.trip:last-child{padding-bottom:0}
+.card ul{margin:0;padding-left:20px}li+li{margin-top:8px}section{margin-top:12px}#preview:empty{display:none}
+nav{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 0;background:var(--bg)}
+nav button{padding:8px 2px;background:var(--card);color:var(--ink);border:1px solid var(--line)}nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+header p{margin:0 0 4px}h2{margin:0 0 10px}#msg{margin:4px 0 10px}#msg:has(#status:empty){display:none}
+#hero .keydate,#citizen .keydate,#ilrDate .keydate,#citDate .keydate{background:var(--card);margin:0 0 10px}
+details{margin-top:20px}
+</style></head><body><main>
+<header><h1>BN(O) days away</h1><p><small>Absence rules checked on 26/12/2026. Check GOV.UK before you apply.</small></p></header>
+<nav><button id="tab-start" onclick="tab('start')">Start</button><button id="tab-trips" onclick="tab('trips')">Trips</button><button id="tab-ilr" onclick="tab('ilr')">ILR</button><button id="tab-cit" onclick="tab('cit')">Citizen</button></nav>
+<p id="msg"><span id="status" aria-live="polite"></span> <button class="plain" id="undo" hidden onclick="undo()">Undo</button></p>
+
+<section id="pane-start">
+<div class="card"><h2>Paste from Excel</h2>
+<p><small>Columns: leave date, return date, note. Dates as DD/MM/YYYY. First row: visa granted and UK entry. This replaces what is here.</small></p>
+<textarea id="paste" rows="5" placeholder="16/02/2026,13/07/2026,Grant Date - UK Entry Date"></textarea>
+<button onclick="load($('paste').value)">Load pasted rows</button>
+<input type="file" id="file" accept=".csv" onchange="loadFile(this)"></div>
+<div class="card"><h2>Or enter your visa dates</h2><div class="two"><label>Visa granted<input type="date" id="grant" onchange="render()"></label>
+<label>First entered UK<input type="date" id="entry" onchange="render()"></label></div></div>
+</section>
+
+<section id="pane-trips" hidden>
+<div class="card"><h2>Add a trip</h2><div class="two"><label>Leave UK<input type="date" id="dep" oninput="preview()"></label>
+<label>Land back<input type="date" id="ret" oninput="preview()"></label></div>
+<label>Note (optional)<input id="notes" placeholder="Friend’s wedding"></label>
+<div id="preview" aria-live="polite"></div><button onclick="addTrip()">Save trip</button></div>
+<div class="card"><h2>Your trips</h2><div id="rows"></div></div>
+</section>
+
+<section id="pane-ilr" hidden><div id="hero" aria-live="polite"></div><div id="ilrDate"></div></section>
+<section id="pane-cit" hidden><div id="citizen"></div><div id="citDate"></div></section>
+
+<p><button class="plain" onclick="download()">Download CSV</button> <button class="clear" onclick="clearAll()">Clear everything</button></p>
+
+<details><summary>Before you rely on this</summary><ul>
+<li>Keep a few days spare.</li>
+<li>Trips save in this browser only. Download a backup now and then.</li>
+<li>Citizenship figures assume you apply 6 years after your visa grant. If you apply on another date, they won’t apply to you.</li>
+<li>Only absences are checked, not English, Life in the UK or good character. Exceptions for long absences aren’t handled.</li>
+<li>This is not immigration advice.</li></ul></details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let trips = [], previous = null;
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+// Noon avoids clock-change errors
+const date = s => { const [y,m,d] = s.split("-"); return new Date(y, m-1, d, 12); };
+const shift = (s, years, days = 0) => { const x = date(s); x.setFullYear(x.getFullYear()+years); x.setDate(x.getDate()+days); return iso(x); };
+const gap = (a, b) => Math.round((date(b) - date(a)) / 86400000);
+const uk = s => s.split("-").reverse().join("/");
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+function csvDate(s) {
+  let m, y, mo, d;
+  s = String(s || "").trim();
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) [, y, mo, d] = m;
+  else if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) [, d, mo, y] = m;
+  else return null;
+  const x = new Date(y, mo-1, d, 12);
+  return x.getMonth() === mo-1 && x.getDate() === Number(d) ? iso(x) : null;
+}
+function cells(line) {
+  const out = [""]; let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') { if (q && line[i+1] === '"') { out[out.length-1] += c; i++; } else q = !q; }
+    else if ((c === "," || c === "\t") && !q) out.push("");
+    else out[out.length-1] += c;
+  }
+  return out.map(x => x.trim());
+}
+const state = () => JSON.stringify({g:$("grant").value, e:$("entry").value, trips});
+function restore(s) {
+  const d = JSON.parse(s);
+  $("grant").value = d.g; $("entry").value = d.e; trips = d.trips;
+}
+const remember = msg => { previous = state(); $("status").textContent = msg; $("undo").hidden = false; };
+function undo() { restore(previous); $("undo").hidden = true; $("status").textContent = "Undone"; render(); }
+
+function figures(list) {
+  const g = $("grant").value, e = $("entry").value;
+  if (!g || !e || e < g) return null;
+  const away = new Set();
+  const mark = (from, before) => { for (let d = from; d < before; d = shift(d,0,1)) away.add(d); };
+  mark(g, e);
+  list.forEach(t => mark(shift(t.depart,0,1), t.ret));
+  const count = (a, b) => [...away].filter(d => d >= a && d <= b).length;
+  const end = shift(g,5,-1);
+  let max = 0;
+  for (let s = g; shift(s,1,-1) <= end; s = shift(s,0,1)) max = Math.max(max, count(s, shift(s,1,-1)));
+  const app = shift(g,6), start = shift(app,-5,1);
+  return {max, app, start, total:count(start, app), last:count(shift(app,-1,1), app),
+    present:!away.has(start), early:app < shift(shift(g,5,-28),1)};
+}
+function tab(name) {
+  for (const n of ["start","trips","ilr","cit"]) {
+    $("pane-"+n).hidden = n !== name;
+    $("tab-"+n).className = n === name ? "on" : "";
+    $("tab-"+n).ariaPressed = n === name;
+  }
+}
+const box = (title, value, why, problem) => `<div class="keydate ${problem ? "problem" : ""}"><span>${title}</span><strong>${value}</strong><p>${why}</p></div>`;
+function render() {
+  const f = figures(trips);
+  if (!f) {
+    $("hero").innerHTML = "<div class='card'>Add your visa dates on the Start tab first.</div>";
+    $("citizen").hidden = false; $("citizen").innerHTML = $("hero").innerHTML;
+  } else {
+    const spare = 180 - f.max;
+    $("hero").innerHTML = box(spare < 0 ? "ILR: over the limit by" : "ILR: days you have spare", `${Math.abs(spare)} days`, `<b>Why this number?</b> Your busiest 12 months has ${f.max} days away. The limit is 180 in any 12 months.`, spare < 0);
+    const ok = f.total <= 450 && f.last <= 90 && f.present && !f.early;
+    $("citizen").hidden = false;
+    $("citizen").innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "✓ Citizenship absences within limits" : "✗ Citizenship needs attention"}</b>${box("Days away in the 5 years", `${f.total} of 450`, `<b>Which years?</b> ${uk(f.start)} to ${uk(f.app)}, assuming you apply 6 years after your visa grant.`, f.total > 450)}${box("Days away in the last year", `${f.last} of 90`, `<b>Which year?</b> The 12 months ending ${uk(f.app)}.`, f.last > 90)}<div class="keydate ${f.present ? "" : "problem"}"><span>${f.present ? "Be in the UK on" : "Problem: your trips have you abroad on"}</span><strong>${uk(f.start)}</strong><p><b>Why this date?</b> It is the first day of the 5 years counted back from an application on ${uk(f.app)}, 6 years after your visa grant. Try to be here that day (leaving or landing counts). If you can’t, you can usually apply for citizenship a little later instead. This doesn’t affect your ILR or mean extending your visa.</p></div>${f.early ? "<br><b class='bad'>That date is too early: you need ILR for 12 months first.</b>" : ""}`;
+  }
+  $("rows").innerHTML = trips.map((t,i) => `<div class="trip"><div><b>${esc(t.notes || "Trip")}</b><br><small>${uk(t.depart)} to ${uk(t.ret)}, ${Math.max(0,gap(t.depart,t.ret)-1)} days away</small></div><button class="plain" onclick="removeTrip(${i})">Delete</button></div>`).join("") || "<small>No trips yet.</small>";
+  keyDates();
+  preview();
+  try { localStorage.setItem("bno-planner", state()); } catch (e) {}
+}
+function keyDates() {
+  const g = $("grant").value;
+  $("ilrDate").innerHTML = $("citDate").innerHTML = "";
+  if (!g) return;
+  const ilr = shift(shift(g,5),0,-28);
+  $("ilrDate").innerHTML = box("Earliest ILR application", uk(ilr), "28 days before 5 years from your visa grant. Don’t let your visa expire before you apply.");
+  $("citDate").innerHTML = box("Earliest citizenship (estimate)", uk(shift(ilr,1)), "You generally need to have held ILR for 12 months from the day it is granted, so yours may be later.");
+}
+function preview() {
+  const depart = $("dep").value, ret = $("ret").value;
+  const out = $("preview");
+  out.textContent = "";
+  if (!depart || !ret) return;
+  if (ret < depart) { out.textContent = "The return date is before you leave."; return; }
+  const f = figures([...trips, {depart, ret}]);
+  const days = Math.max(0,gap(depart,ret)-1);
+  if (f) { out.className = ""; out.innerHTML = box("This trip", `${days} days away`, `<b>If you save it:</b> your busiest 12 months would be ${f.max} of 180 days${f.max > 180 ? ", which is over the limit" : ""}.`, f.max > 180); return; }
+  out.textContent = `${days} days away.` + (f ? ` With this trip, your busiest 12 months would be ${f.max} of 180 days${f.max > 180 ? ", which is over the limit" : ""}.` : "");
+  out.className = f && f.max > 180 ? "bad" : "";
+}
+function addTrip() {
+  const depart = $("dep").value, ret = $("ret").value;
+  if (!depart || !ret || ret < depart) { $("preview").textContent = "Choose both dates, with return on or after departure."; return; }
+  remember("Trip saved.");
+  trips.push({depart, ret, notes:$("notes").value.trim()});
+  trips.sort((a,b) => a.depart.localeCompare(b.depart));
+  $("dep").value = $("ret").value = $("notes").value = "";
+  render();
+}
+function removeTrip(i) { remember("Trip deleted."); trips.splice(i,1); render(); }
+function clearAll() {
+  remember("Everything cleared.");
+  for (const id of ["grant","entry","dep","ret","notes","paste"]) $(id).value = "";
+  trips = []; render();
+}
+function load(text) {
+  const rows = text.replace(/^\uFEFF/, "").split(/\r?\n/).map((l,i) => ({n:i+1, p:cells(l)})).filter(r => r.p.some(Boolean));
+  if (rows.length && /date|depart/i.test(rows[0].p[0])) rows.shift();
+  const bad = [];
+  const out = rows.map(r => {
+    const a = csvDate(r.p[0]), b = csvDate(r.p[1]);
+    if (!a || !b || b < a) bad.push(r.n);
+    return {depart:a, ret:b, notes:r.p.slice(2).filter(Boolean).join(", ")};
+  });
+  if (!out.length || bad.length) { $("undo").hidden = true; $("status").textContent = "Nothing imported. " + (bad.length ? "Check line " + bad.join(", ") + " (DD/MM/YYYY)." : "No rows found."); alert($("status").textContent); return; }
+  remember(`Imported ${out.length - 1} trip(s).`);
+  const base = out.shift();
+  $("grant").value = base.depart; $("entry").value = base.ret;
+  trips = out; render();
+  alert($("status").textContent);
+  tab("ilr");
+  if (typeof window !== "undefined") window.scrollTo({top:0, behavior:"smooth"});
+}
+function loadFile(input) {
+  const r = new FileReader();
+  r.onload = () => { load(r.result); input.value = ""; };
+  if (input.files[0]) r.readAsText(input.files[0]);
+}
+function download() {
+  const q = s => /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+  const csv = ["Grant Date,UK Entry Date,Notes", `${uk($("grant").value)},${uk($("entry").value)},Grant - Entry`, ...trips.map(t => `${uk(t.depart)},${uk(t.ret)},${q(t.notes)}`)].join("\n");
+  const name = "bno-absences.csv";
+  const save = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const phone = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  const file = phone && typeof File === "function" ? new File([csv], name, {type:"text/csv"}) : null;
+  if (file && navigator.canShare && navigator.canShare({files:[file]})) {
+    navigator.share({files:[file]}).catch(e => { if (e.name !== "AbortError") save(); });
+  } else save();
+}
+try { const s = localStorage.getItem("bno-planner"); if (s) restore(s); } catch (e) {}
+render();
+tab($("grant").value ? "ilr" : "start");
+</script></body></html>
