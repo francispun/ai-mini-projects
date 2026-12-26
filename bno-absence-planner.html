@@ -56,21 +56,23 @@ button{min-height:46px}.trip{padding:12px 0}.trip:first-child{padding-top:0}.tri
 <label>Note (optional)<input id="notes" placeholder="Friend’s wedding"></label>
 <div id="preview" aria-live="polite" style="margin-bottom:12px"></div><button onclick="addTrip()">Save trip</button></div></section>
 
+<h2>Your key dates</h2>
+<div class="card"><label>Your visa expiry date (check your eVisa)<input type="date" id="expiry" onchange="render()"></label><div id="dates"></div></div>
+
 <h2>Your trips</h2>
 <p><button class="clear" onclick="clearAll()">Clear everything</button></p>
 <div class="card" id="rows"></div>
 <p><span id="status" aria-live="polite"></span> <button class="plain" id="undo" hidden onclick="undo()">Undo</button></p>
 
 
-<details><summary>Citizenship date and backup</summary>
-<label>Planned application date (blank means 6 years after visa grant)<input type="date" id="apply" onchange="render()"></label>
+<details><summary>Backup</summary>
 <button class="plain" onclick="download()">Download CSV backup</button></details>
 
 <h2>Before you rely on this</h2>
 <div class="card"><ul>
 <li>Keep a few days spare.</li>
 <li>Trips save in this browser only. Download a backup now and then.</li>
-<li>If your ILR is granted late, choose an application date at least 12 months after it.</li>
+<li>Citizenship figures assume you apply 6 years after your visa grant. If your ILR is granted late or you apply on another date, they won’t apply to you.</li>
 <li>Only absences are checked, not English, Life in the UK or good character. Exceptions for long absences aren’t handled.</li>
 <li>This is not immigration advice. Check GOV.UK before you apply.</li></ul></div>
 </main>
@@ -104,10 +106,10 @@ function cells(line) {
   }
   return out.map(x => x.trim());
 }
-const state = () => JSON.stringify({g:$("grant").value, e:$("entry").value, a:$("apply").value, trips});
+const state = () => JSON.stringify({g:$("grant").value, e:$("entry").value, x:$("expiry").value, trips});
 function restore(s) {
   const d = JSON.parse(s);
-  $("grant").value = d.g; $("entry").value = d.e; $("apply").value = d.a; trips = d.trips;
+  $("grant").value = d.g; $("entry").value = d.e; $("expiry").value = d.x || ""; trips = d.trips;
 }
 const remember = msg => { previous = state(); $("status").textContent = msg; $("undo").hidden = false; };
 function undo() { restore(previous); $("undo").hidden = true; $("status").textContent = "Undone"; render(); }
@@ -123,7 +125,7 @@ function figures(list) {
   const end = shift(g,5,-1);
   let max = 0;
   for (let s = g; shift(s,1,-1) <= end; s = shift(s,0,1)) max = Math.max(max, count(s, shift(s,1,-1)));
-  const app = $("apply").value || shift(g,6), start = shift(app,-5,1);
+  const app = shift(g,6), start = shift(app,-5,1);
   return {max, app, start, total:count(start, app), last:count(shift(app,-1,1), app),
     present:!away.has(start), early:app < shift(shift(g,5,-28),1)};
 }
@@ -145,11 +147,21 @@ function render() {
     $("hero").innerHTML = box(spare < 0 ? "ILR: over the limit by" : "ILR: days you have spare", `${Math.abs(spare)} days`, `<b>Why this number?</b> Your busiest 12 months has ${f.max} days away. The limit is 180 in any 12 months.`, spare < 0);
     const ok = f.total <= 450 && f.last <= 90 && f.present && !f.early;
     $("citizen").hidden = false;
-    $("citizen").innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "✓ Citizenship absences within limits" : "✗ Citizenship needs attention"}</b>${box("Days away in the 5 years", `${f.total} of 450`, `<b>Which years?</b> ${uk(f.start)} to ${uk(f.app)}, your planned application date.`, f.total > 450)}${box("Days away in the last year", `${f.last} of 90`, `<b>Which year?</b> The 12 months ending ${uk(f.app)}.`, f.last > 90)}<div class="keydate ${f.present ? "" : "problem"}"><span>${f.present ? "Be in the UK on" : "Problem: your trips have you abroad on"}</span><strong>${uk(f.start)}</strong><p><b>Why this date?</b> It is the first day of the 5 years counted back from your application on ${uk(f.app)}. You must have been in the UK that day. Leaving or landing that day counts.</p></div>${f.early ? "<br><b class='bad'>That date is too early: you need ILR for 12 months first.</b>" : ""}`;
+    $("citizen").innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "✓ Citizenship absences within limits" : "✗ Citizenship needs attention"}</b>${box("Days away in the 5 years", `${f.total} of 450`, `<b>Which years?</b> ${uk(f.start)} to ${uk(f.app)}, assuming you apply 6 years after your visa grant.`, f.total > 450)}${box("Days away in the last year", `${f.last} of 90`, `<b>Which year?</b> The 12 months ending ${uk(f.app)}.`, f.last > 90)}<div class="keydate ${f.present ? "" : "problem"}"><span>${f.present ? "Be in the UK on" : "Problem: your trips have you abroad on"}</span><strong>${uk(f.start)}</strong><p><b>Why this date?</b> It is the first day of the 5 years counted back from an application on ${uk(f.app)}, 6 years after your visa grant. Try to be here that day (leaving or landing counts). If you can’t, you can usually apply for citizenship a little later instead. This doesn’t affect your ILR or mean extending your visa.</p></div>${f.early ? "<br><b class='bad'>That date is too early: you need ILR for 12 months first.</b>" : ""}`;
   }
   $("rows").innerHTML = trips.map((t,i) => `<div class="trip"><div><b>${esc(t.notes || "Trip")}</b><br><small>${uk(t.depart)} to ${uk(t.ret)}, ${Math.max(0,gap(t.depart,t.ret)-1)} days away</small></div><button class="plain" onclick="removeTrip(${i})">Delete</button></div>`).join("") || "<small>No trips yet.</small>";
+  keyDates();
   preview();
   try { localStorage.setItem("bno-planner", state()); } catch (e) {}
+}
+function keyDates() {
+  const g = $("grant").value, x = $("expiry").value;
+  if (!g) { $("dates").innerHTML = "<small>Add your visa dates to see these.</small>"; return; }
+  const ilr = shift(shift(g,5),0,-28);
+  let html = box("Earliest ILR application", uk(ilr), "28 days before 5 years from your visa grant. Check your absences and the other requirements first.");
+  if (x) html += box("Your visa expires", uk(x), x < ilr ? "This is before you can apply for ILR, so you need to extend your visa before this date." : "Apply for ILR or extend before this date.", x < ilr);
+  html += box("Earliest citizenship (estimate)", uk(shift(ilr,1)), "You generally need to have held ILR for 12 months, counted from the day it is granted, so yours may be later.");
+  $("dates").innerHTML = html;
 }
 function preview() {
   const depart = $("dep").value, ret = $("ret").value;
@@ -175,7 +187,7 @@ function addTrip() {
 function removeTrip(i) { remember("Trip deleted."); trips.splice(i,1); render(); }
 function clearAll() {
   remember("Everything cleared.");
-  for (const id of ["grant","entry","apply","dep","ret","notes","paste"]) $(id).value = "";
+  for (const id of ["grant","entry","expiry","dep","ret","notes","paste"]) $(id).value = "";
   trips = []; render();
 }
 function load(text) {
@@ -190,9 +202,11 @@ function load(text) {
   if (!out.length || bad.length) { $("undo").hidden = true; $("status").textContent = "Nothing imported. " + (bad.length ? "Check line " + bad.join(", ") + " (DD/MM/YYYY)." : "No rows found."); alert($("status").textContent); return; }
   remember(`Imported ${out.length - 1} trip(s).`);
   const base = out.shift();
-  $("grant").value = base.depart; $("entry").value = base.ret; $("apply").value = "";
+  $("grant").value = base.depart; $("entry").value = base.ret;
+  if (base.depart !== JSON.parse(previous).g) $("expiry").value = "";
   trips = out; render();
   alert($("status").textContent);
+  if (typeof window !== "undefined") window.scrollTo({top:0, behavior:"smooth"});
 }
 function loadFile(input) {
   const r = new FileReader();
@@ -202,9 +216,18 @@ function loadFile(input) {
 function download() {
   const q = s => /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
   const csv = ["Grant Date,UK Entry Date,Notes", `${uk($("grant").value)},${uk($("entry").value)},Grant - Entry`, ...trips.map(t => `${uk(t.depart)},${uk(t.ret)},${q(t.notes)}`)].join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
-  a.download = "bno-absences.csv"; a.click();
+  const name = "bno-absences.csv";
+  const save = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const phone = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  const file = phone && typeof File === "function" ? new File([csv], name, {type:"text/csv"}) : null;
+  if (file && navigator.canShare && navigator.canShare({files:[file]})) {
+    navigator.share({files:[file]}).catch(e => { if (e.name !== "AbortError") save(); });
+  } else save();
 }
 try { const s = localStorage.getItem("bno-planner"); if (s) restore(s); } catch (e) {}
 tab("paste");
