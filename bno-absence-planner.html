@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{max-width:620px;margin:auto;padding:16px}h1{font-size:1.3rem;margin:4px 0 14px}h2{font-size:1.1rem;margin:28px 0 8px}
 .card,details{background:var(--card);border-radius:14px;padding:16px;margin-bottom:10px}
-#hero{background:var(--brand);color:#fff}#hero b.big{display:block;font-size:2.6rem;line-height:1.15}
+#hero b.big{display:block;font-size:2.6rem;line-height:1.15}
 .bar{height:12px;border-radius:9px;background:#ffffff40;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;background:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:.9rem;color:var(--soft)}
 input,textarea{display:block;width:100%;min-width:0;font:inherit;padding:11px;margin:3px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
@@ -15,12 +15,23 @@ button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:12px 16px
 button.plain{background:none;color:var(--ink);border:1px solid var(--line)}
 .trip{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.trip:last-child{border:0}
 small{color:var(--soft)}summary{font-weight:600;cursor:pointer}.good{color:var(--good)}.bad{color:var(--bad)}:focus-visible{outline:3px solid #e8a317}
-#hero{background:var(--brand)}
 h1,h2{color:var(--brand)}@media(prefers-color-scheme:dark){h1,h2{color:#8fd0ad}}
 button.clear{background:#b3261e;color:#fff}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}label{min-width:0}
 input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;min-height:48px}
 @media(max-width:500px){.card.two,.card .two{grid-template-columns:minmax(0,1fr)}}
+.keydate{margin-top:14px;padding:12px 14px;border:2px solid var(--brand);border-left-width:8px;border-radius:10px}
+.keydate span{display:block;font-weight:600}.keydate strong{display:block;font-size:1.7rem}
+.keydate p{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
+.keydate.problem{border-color:var(--bad)}
+#hero .keydate{margin-top:0}
+main{padding:20px 16px 40px}h1{margin:0 0 4px}h1+p{margin:0 0 20px}h2{margin:32px 0 12px}
+.card,details{padding:16px;margin:0 0 12px}
+.keydate{margin:12px 0 0;padding:14px 16px}.card>.keydate:first-child,#preview .keydate{margin-top:0}
+.two{gap:12px}label{margin:0 0 12px}input,textarea{margin:6px 0 0}
+#paste{margin:0 0 12px}#file{margin:12px 0 0}details label{margin-top:16px}summary+p,.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+button{min-height:46px}.trip{padding:12px 0}.trip:first-child{padding-top:0}.trip:last-child{padding-bottom:0}
+.card ul{margin:0;padding-left:20px}li+li{margin-top:8px}section{margin-top:12px}#preview:empty{display:none}
 </style></head><body><main>
 <h1>BN(O) days away</h1>
 <p><small>Absence rules checked on 26/12/2026. They may have changed since, so check GOV.UK before you apply.</small></p>
@@ -43,7 +54,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;min-heig
 <div class="card"><div class="two"><label>Leave UK<input type="date" id="dep" oninput="preview()"></label>
 <label>Land back<input type="date" id="ret" oninput="preview()"></label></div>
 <label>Note (optional)<input id="notes" placeholder="Friend’s wedding"></label>
-<p id="preview" aria-live="polite"></p><button onclick="addTrip()">Save trip</button></div></section>
+<div id="preview" aria-live="polite" style="margin-bottom:12px"></div><button onclick="addTrip()">Save trip</button></div></section>
 
 <h2>Your trips</h2>
 <p><button class="clear" onclick="clearAll()">Clear everything</button></p>
@@ -123,6 +134,7 @@ function tab(name) {
     $("tab-"+n).ariaPressed = n === name;
   }
 }
+const box = (title, value, why, problem) => `<div class="keydate ${problem ? "problem" : ""}"><span>${title}</span><strong>${value}</strong><p>${why}</p></div>`;
 function render() {
   const f = figures(trips);
   if (!f) {
@@ -130,10 +142,10 @@ function render() {
     $("citizen").hidden = true;
   } else {
     const spare = 180 - f.max;
-    $("hero").innerHTML = `<b class="big">${Math.abs(spare)} days ${spare < 0 ? "over" : "spare"}</b>for ILR, in your busiest 12 months<div class="bar"><i style="width:${Math.min(100,f.max/1.8)}%"></i></div>${f.max} of 180 days used`;
+    $("hero").innerHTML = box(spare < 0 ? "ILR: over the limit by" : "ILR: days you have spare", `${Math.abs(spare)} days`, `<b>Why this number?</b> Your busiest 12 months has ${f.max} days away. The limit is 180 in any 12 months.`, spare < 0);
     const ok = f.total <= 450 && f.last <= 90 && f.present && !f.early;
     $("citizen").hidden = false;
-    $("citizen").innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "✓ Citizenship absences within limits" : "✗ Citizenship needs attention"}</b><br>Applying ${uk(f.app)}: ${f.total} of 450 days in 5 years, ${f.last} of 90 in the last year.<br>${f.present ? "Stay in the UK on" : "<b class='bad'>Your trips have you abroad on</b>"} ${uk(f.start)}.${f.early ? "<br><b class='bad'>That date is too early: you need ILR for 12 months first.</b>" : ""}`;
+    $("citizen").innerHTML = `<b class="${ok ? "good" : "bad"}">${ok ? "✓ Citizenship absences within limits" : "✗ Citizenship needs attention"}</b>${box("Days away in the 5 years", `${f.total} of 450`, `<b>Which years?</b> ${uk(f.start)} to ${uk(f.app)}, your planned application date.`, f.total > 450)}${box("Days away in the last year", `${f.last} of 90`, `<b>Which year?</b> The 12 months ending ${uk(f.app)}.`, f.last > 90)}<div class="keydate ${f.present ? "" : "problem"}"><span>${f.present ? "Be in the UK on" : "Problem: your trips have you abroad on"}</span><strong>${uk(f.start)}</strong><p><b>Why this date?</b> It is the first day of the 5 years counted back from your application on ${uk(f.app)}. You must have been in the UK that day. Leaving or landing that day counts.</p></div>${f.early ? "<br><b class='bad'>That date is too early: you need ILR for 12 months first.</b>" : ""}`;
   }
   $("rows").innerHTML = trips.map((t,i) => `<div class="trip"><div><b>${esc(t.notes || "Trip")}</b><br><small>${uk(t.depart)} to ${uk(t.ret)}, ${Math.max(0,gap(t.depart,t.ret)-1)} days away</small></div><button class="plain" onclick="removeTrip(${i})">Delete</button></div>`).join("") || "<small>No trips yet.</small>";
   preview();
@@ -146,7 +158,9 @@ function preview() {
   if (!depart || !ret) return;
   if (ret < depart) { out.textContent = "The return date is before you leave."; return; }
   const f = figures([...trips, {depart, ret}]);
-  out.textContent = `${Math.max(0,gap(depart,ret)-1)} days away.` + (f ? ` With this trip, your busiest 12 months would be ${f.max} of 180 days${f.max > 180 ? ", which is over the limit" : ""}.` : "");
+  const days = Math.max(0,gap(depart,ret)-1);
+  if (f) { out.className = ""; out.innerHTML = box("This trip", `${days} days away`, `<b>If you save it:</b> your busiest 12 months would be ${f.max} of 180 days${f.max > 180 ? ", which is over the limit" : ""}.`, f.max > 180); return; }
+  out.textContent = `${days} days away.` + (f ? ` With this trip, your busiest 12 months would be ${f.max} of 180 days${f.max > 180 ? ", which is over the limit" : ""}.` : "");
   out.className = f && f.max > 180 ? "bad" : "";
 }
 function addTrip() {
