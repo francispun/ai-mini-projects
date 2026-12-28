@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>廣東話兒童科普｜一齊傾傾點開波</title>
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --card: #FFFFFF;
+    --soft: #ECE9E0;
+    --ink: #1C1C1F;
+    --muted: #62605A;
+    --line: rgba(28, 28, 31, 0.12);
+    --line-strong: rgba(28, 28, 31, 0.24);
+    --orange: #F95738;
+    --orange-bg: #FFF0EC;
+    --green: #0E9F6E;
+    --green-bg: #E6F7F0;
+    --blue: #2563EB;
+    --blue-bg: #EBF2FF;
+    --amber: #D97706;
+    --amber-bg: #FEF5DF;
+    --radius: 16px;
+    --font: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top bar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 54px;
+    padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(246,244,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    z-index: 40;
+  }
+  .brand { font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .counter { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .star-badge {
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 99px;
+    background: var(--amber-bg); color: #92400E;
+    border: 1px solid rgba(217,119,6,0.28);
+    cursor: pointer;
+  }
+  .btn {
+    appearance: none; border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--ink);
+    font-family: var(--font); font-size: 12.5px; font-weight: 600;
+    padding: 6px 12px; border-radius: 9px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .btn.primary:hover { opacity: 0.9; }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Slides */
+  .deck { position: fixed; top: 54px; bottom: 60px; left: 0; right: 0; }
+  .slide {
+    position: absolute; inset: 0;
+    padding: 24px 38px;
+    display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; transform: translateX(24px); pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    overflow-y: auto;
+  }
+  .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+  .slide.prev { transform: translateX(-24px); }
+  .inner { width: 100%; max-width: 1140px; margin: 0 auto; }
+
+  .tag {
+    display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em; color: var(--orange); margin-bottom: 8px;
+  }
+  .tag.green { color: var(--green); }
+  .tag.blue { color: var(--blue); }
+  .tag.amber { color: var(--amber); }
+
+  h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+  h2 { font-size: clamp(22px, 2.8vw, 31px); line-height: 1.2; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 6px; }
+  .sub { font-size: 14.5px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; max-width: 780px; }
+
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g5-wrap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 17px;
+  }
+  .card.soft { background: var(--soft); }
+  .card.dark { background: var(--ink); color: #F6F4EE; border-color: var(--ink); }
+  .card.top-o { border-top: 3px solid var(--orange); }
+  .card.top-g { border-top: 3px solid var(--green); }
+  .card.top-b { border-top: 3px solid var(--blue); }
+  .card.top-a { border-top: 3px solid var(--amber); }
+  .card.top-p { border-top: 3px solid #7C3AED; }
+  .card.media { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .card.media .card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+
+  .ref-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--soft);
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .ref-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .card.media:hover .ref-thumb img { transform: scale(1.03); }
+  .ref-fallback {
+    position: absolute; inset: 0;
+    display: none; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px; color: #fff; text-align: center; padding: 12px;
+  }
+  .ref-thumb.err .ref-fallback { display: flex; }
+  .ref-thumb.err img { display: none; }
+  .ref-link {
+    margin-top: auto; padding-top: 8px;
+    font-size: 12px; font-weight: 700; color: var(--blue);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .ref-link:hover { text-decoration: underline; }
+
+  .card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card p, .card li { font-size: 13px; line-height: 1.52; color: #363532; }
+  .card.dark p, .card.dark li { color: #E2E0D8; }
+  .card ul { padding-left: 16px; margin-top: 5px; }
+  .card li { margin-bottom: 3px; }
+  .muted { color: var(--muted); }
+  .card.dark .muted { color: #A9A79F; }
+
+  .pill {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 99px; background: var(--soft); color: var(--ink);
+  }
+  .pill.o { background: var(--orange-bg); color: #B92D0E; }
+  .pill.g { background: var(--green-bg); color: #066B4F; }
+  .pill.b { background: var(--blue-bg); color: #1D4ED8; }
+  .pill.a { background: var(--amber-bg); color: #92400E; }
+  .pill.p { background: #F3E8FF; color: #6D28D9; }
+
+  .stats { display: flex; gap: 7px; margin: 8px 0; flex-wrap: wrap; }
+  .st { flex: 1 1 78px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+  .st b { display: block; font-size: 15.5px; line-height: 1.15; }
+  .st span { font-size: 10px; color: var(--muted); }
+
+  .note {
+    margin-top: 13px; padding: 12px 15px; border-radius: 12px;
+    background: var(--orange-bg); border: 1px solid rgba(249,87,56,0.22);
+    font-size: 13px; line-height: 1.5; color: #6B1A08;
+  }
+  .note.dark {
+    background: var(--ink); color: #F6F4EE; border-color: var(--ink);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .mini-thumb {
+    width: 96px; height: 54px; border-radius: 8px; object-fit: cover;
+    flex-shrink: 0; border: 1px solid rgba(255,255,255,0.18); background: #2A2A2E;
+  }
+
+  /* Agenda chips */
+  .agenda { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .ag-chip {
+    background: var(--card); border: 1px solid var(--line-strong);
+    padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .ag-chip:hover { border-color: var(--orange); transform: translateY(-2px); }
+
+  /* Topic bank */
+  .topic-group-title {
+    font-size: 13px; font-weight: 800; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .topic {
+    background: var(--card); border: 1px solid var(--line-strong);
+    border-radius: 11px; padding: 10px 12px; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 9px;
+    transition: all 0.14s ease;
+  }
+  .topic:hover { border-color: var(--ink); }
+  .topic.picked { background: var(--amber-bg); border-color: var(--amber); }
+  .t-star { font-size: 15px; line-height: 1.2; flex-shrink: 0; color: #C5C1B6; user-select: none; }
+  .topic.picked .t-star { color: var(--amber); }
+  .t-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
+  .t-sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+
+  /* Workflow */
+  .steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 14px 12px; }
+  .step-n { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--orange); margin-bottom: 4px; }
+  .step h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 5px; }
+  .step p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  /* Script timeline */
+  .tbar { display: grid; grid-template-columns: 1fr 2.2fr 1.2fr; gap: 10px; margin-bottom: 14px; }
+  .tseg { border-radius: 12px; padding: 11px 14px; color: #fff; font-weight: 700; font-size: 13px; }
+  .tseg small { display: block; font-family: var(--mono); font-size: 10.5px; opacity: 0.88; font-weight: 500; margin-bottom: 2px; }
+
+  table.clean { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.clean th, table.clean td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.clean th { font-size: 11px; color: var(--muted); background: var(--bg); font-family: var(--mono); }
+  table.clean tr:last-child td { border-bottom: none; }
+
+  /* Wrap-up decisions */
+  .decide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .decide-box { background: var(--card); border: 1px solid var(--line-strong); border-radius: 12px; padding: 14px; }
+  .decide-box label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .decide-box select, .decide-box input {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong);
+    border-radius: 8px; font-family: var(--font); font-size: 13px; background: #fff; color: var(--ink);
+  }
+  .picked-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; min-height: 28px; }
+  .picked-chip {
+    background: var(--amber-bg); color: #92400E; border: 1px solid rgba(217,119,6,0.3);
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+
+  /* Bottom bar */
+  .bottombar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 60px;
+    padding: 0 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    background: rgba(246,244,238,0.92); backdrop-filter: blur(8px);
+    border-top: 1px solid var(--line); z-index: 40;
+  }
+  .prog { flex: 1; max-width: 480px; height: 6px; background: rgba(28,28,31,0.1); border-radius: 99px; overflow: hidden; cursor: pointer; }
+  .prog-fill { height: 100%; width: 9%; background: var(--orange); border-radius: 99px; transition: width 0.25s ease; }
+
+  /* Overview */
+  .overview {
+    position: fixed; inset: 0; background: rgba(28,28,31,0.92); z-index: 90;
+    display: none; padding: 32px; overflow-y: auto;
+  }
+  .overview.open { display: block; }
+  .ov-grid { max-width: 1100px; margin: 18px auto 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .ov-card { background: #2A2A2E; color: #fff; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px; cursor: pointer; }
+  .ov-card.cur { border-color: var(--orange); background: #362722; }
+  .ov-card small { font-family: var(--mono); font-size: 10.5px; color: #FFB4A2; }
+  .ov-card div { font-size: 14px; font-weight: 700; margin-top: 4px; }
+
+  .toast {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(12px);
+    background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 120;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .foot { margin-top: 8px; font-size: 11px; color: var(--muted); }
+
+  @media (max-width: 920px) {
+    .slide { padding: 18px; justify-content: flex-start; }
+    .g2, .g3, .g4, .g5-wrap, .topic-grid, .decide-grid, .tbar { grid-template-columns: 1fr; }
+    .span2, .span3 { grid-column: auto; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .note.dark { flex-direction: column; align-items: flex-start; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span>廣東話兒童科普｜傾計 Board</span></div>
+  <div class="top-right">
+    <span class="star-badge" id="starJump" title="去最後一頁睇返揀咗嘅題目">★ 已揀 0 題</span>
+    <span class="counter" id="counter">01 / 11</span>
+    <button class="btn" id="btnOv">總覽</button>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 01 COVER -->
+  <section class="slide active" data-title="開場：今日想傾啲咩？">
+    <div class="inner">
+      <div class="tag">BRAINSTORMING BOARD · 傾偈專用</div>
+      <h1>廣東話兒童好奇科普短片<br>一齊傾傾點玩、點開波！</h1>
+      <p class="sub">整理咗香港同外國嘅參考例子（連相）、30 個可以拍嘅題目、5 個角色方向、實際出片步驟，同埋將來可以點搵錢。撳下面任何一格直接跳過去傾：</p>
+      <div class="agenda">
+        <div class="ag-chip" data-go="1">1️⃣ 參考／Follow 邊個</div>
+        <div class="ag-chip" data-go="3">2️⃣ 拍咩題材＋30 個題庫</div>
+        <div class="ag-chip" data-go="6">3️⃣ 角色方向點揀（5 款）</div>
+        <div class="ag-chip" data-go="7">4️⃣ 落實 Workflow＋三段式公式</div>
+        <div class="ag-chip" data-go="9">5️⃣ Potential Business Model</div>
+        <div class="ag-chip" data-go="10">6️⃣ 傾完一鍵 Copy 結論</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 HK REFERENCES -->
+  <section class="slide" data-title="香港值得 Follow 嘅參考">
+    <div class="inner">
+      <div class="tag">01 · HONG KONG REFERENCES</div>
+      <h2>香港有邊啲可以 Follow / 參考？</h2>
+      <p class="sub">三個唔同路線，剛好拼出我哋個位：<strong>What If 趣味 × 親子剛需 × 海外港人流量</strong>。</p>
+      <div class="grid g3">
+        <div class="card top-o">
+          <h3><span>What If Hong Kong</span><span class="pill o">IG 最貼近</span></h3>
+          <p class="muted" style="font-size:12px;">@what_if_hongkong</p>
+          <div class="stats">
+            <div class="st"><b>69.7K</b><span>約 40 日粉</span></div>
+            <div class="st"><b>10.1M</b><span>30 日觀看</span></div>
+            <div class="st"><b>403K</b><span>30 日轉發</span></div>
+          </div>
+          <ul>
+            <li><strong>點解要學：</strong>固定角色 Jayden ＋ 荒謬假設 ＋ 真數據認真答</li>
+            <li>爆片衍生網頁小遊戲（30 日 7.48 萬次玩）</li>
+            <li>已經接到 Trip.com、WWF、Amigo Taxi、Warner Music 合作</li>
+          </ul>
+        </div>
+        <div class="card top-g">
+          <h3><span>Uncle Calvin 教室</span><span class="pill g">親子標竿</span></h3>
+          <p class="muted" style="font-size:12px;">YouTube @UncleCalvin</p>
+          <div class="stats">
+            <div class="st"><b>51.9K</b><span>YT 訂閱</span></div>
+            <div class="st"><b>239 條</b><span>累積影片</span></div>
+          </div>
+          <ul>
+            <li><strong>點解要學：</strong>用<strong>口語／書面語／英文</strong>字幕，家長勁受落</li>
+            <li>有做 Patreon、PayMe 支持同線下親子活動</li>
+            <li>主打 0–6 歲認字／生活常識（偏低齡）</li>
+          </ul>
+        </div>
+        <div class="card top-b">
+          <h3><span>澳洲港童 Aiden</span><span class="pill b">海外市場證據</span></h3>
+          <p class="muted" style="font-size:12px;">IG @cantohkaiden</p>
+          <div class="stats">
+            <div class="st"><b>~100K</b><span>唔夠半年 IG 粉</span></div>
+          </div>
+          <ul>
+            <li><strong>點解要學：</strong>教廣東話疊字同俚語，喺澳洲勁紅</li>
+            <li>證明英、澳、加大量港人爸媽超想搵高質廣東話內容俾仔女睇，<strong>好肯 Share</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><strong>💡 睇完覺得有個位可以打：</strong>香港有「成人 What If」同「幼兒學字」，但暫時好少「<strong>好笑、有故事感、啱 6–9 歲初小睇嘅廣東話好奇科普</strong>」。</div>
+      <div class="foot">參考數據來源：Kobe Yip 公開作品集（2026年12月）、YouTube @UncleCalvin、《米紙》訪問（2026年1月）。</div>
+    </div>
+  </section>
+
+  <!-- 03 INTL REFERENCES (WITH IMAGES) -->
+  <section class="slide" data-title="國際值得 Follow 嘅參考（附圖）">
+    <div class="inner">
+      <div class="tag blue">02 · INTERNATIONAL REFERENCES</div>
+      <h2>外國有邊啲最似我哋想做嘅感覺？</h2>
+      <p class="sub" style="margin-bottom:14px;">搵返<strong>題目好笑、固定角色玩殘自己、家長仔女一齊笑</strong>嘅參考。</p>
+      <div class="grid g3">
+        <!-- AumSum -->
+        <div class="card media top-o">
+          <div class="ref-thumb">
+            <img referrerpolicy="no-referrer"
+                 src="https://static.wikia.nocookie.net/its-aumsum-time/images/a/ad/Current_It%27s_AumSum_Time.jpg/revision/latest/smart/width/400/height/225?cb=20240518160032"
+                 alt="It's AumSum Time"
+                 onerror="this.parentElement.classList.add('err')" />
+            <div class="ref-fallback" style="background:linear-gradient(135deg,#F95738,#FB923C);">It's AumSum Time</div>
+          </div>
+          <div class="card-body">
+            <h3><span>It's AumSum Time</span><span class="pill o">最似題材</span></h3>
+            <div class="stats">
+              <div class="st"><b>4.81M</b><span>YT 訂閱</span></div>
+              <div class="st"><b>2.46B</b><span>總觀看</span></div>
+            </div>
+            <p>細路版 What If！熱門題目幾乎一樣：<strong>吞香口膠、手指皺皮、點解放屁、唔停打嗝</strong>。</p>
+            <ul>
+              <li><strong>參考：</strong>直接睇佢邊類題目最高 Views</li>
+              <li><strong>提醒：</strong>2025 年佢試過全轉 AI 畫失去神韻被插，我哋要守住角色魅力！</li>
+            </ul>
+            <a class="ref-link" href="https://www.youtube.com/channel/UCobgOt3poNKlml3Y5TnVU8Q" target="_blank" rel="noopener">打開 YouTube @AumSum ↗</a>
+          </div>
+        </div>
+
+        <!-- Meet Arnold -->
+        <div class="card media top-b">
+          <div class="ref-thumb">
+            <img referrerpolicy="no-referrer"
+                 src="https://static.tvtropes.org/pmwiki/pub/images/meet_arnold.jpg"
+                 alt="Meet Arnold"
+                 onerror="this.parentElement.classList.add('err')" />
+            <div class="ref-fallback" style="background:linear-gradient(135deg,#2563EB,#38BDF8);">Meet Arnold</div>
+          </div>
+          <div class="card-body">
+            <h3><span>Meet Arnold</span><span class="pill b">最似主角公式</span></h3>
+            <div class="stats">
+              <div class="st"><b>3.89M</b><span>YT 訂閱</span></div>
+              <div class="st"><b>933M</b><span>總觀看</span></div>
+            </div>
+            <p>倒楣主角做極端實驗（<strong>唔沖涼、30 日唔瞓、只飲可樂</strong>），同 @what_if_hongkong 嘅 Jayden 一脈相承！</p>
+            <ul>
+              <li><strong>參考：</strong>一本正經玩殘同一個主角最易爆笑</li>
+              <li><strong>改進：</strong>減走黑色幽默，令初小家長放心開</li>
+            </ul>
+            <a class="ref-link" href="https://www.youtube.com/@meetarnold-en" target="_blank" rel="noopener">打開 YouTube @meetarnold-en ↗</a>
+          </div>
+        </div>
+
+        <!-- StoryBots -->
+        <div class="card media top-a">
+          <div class="ref-thumb">
+            <img referrerpolicy="no-referrer"
+                 src="https://static.wikia.nocookie.net/storybots/images/e/e9/SBAT.jpg/revision/latest?cb=20230107231349"
+                 alt="Ask the StoryBots"
+                 onerror="this.parentElement.classList.add('err')" />
+            <div class="ref-fallback" style="background:linear-gradient(135deg,#D97706,#F59E0B);">Ask the StoryBots</div>
+          </div>
+          <div class="card-body">
+            <h3><span>Ask the StoryBots</span><span class="pill a">最似雙層笑點</span></h3>
+            <div class="stats">
+              <div class="st"><b>兄弟檔</b><span>YT 短片起家</span></div>
+              <div class="st"><b>Netflix</b><span>收購成 IP</span></div>
+            </div>
+            <p>可愛小工人出動答細路「點解會傷風？」「味覺點運作？」，用<strong>連家長都會暗笑</strong>嘅幽默贏口碑。</p>
+            <ul>
+              <li><strong>參考：</strong>小工人吐槽互動＋混搭唔同畫風</li>
+              <li><strong>啟示：</strong>好角色 IP 可以一路賣到書同節目</li>
+            </ul>
+            <a class="ref-link" href="https://www.youtube.com/results?search_query=Ask+the+StoryBots+Netflix+Jr" target="_blank" rel="noopener">睇 StoryBots 片段 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="note dark">
+        <img class="mini-thumb" referrerpolicy="no-referrer"
+             src="https://i.ytimg.com/vi/LT1UuQO2C6g/hqdefault.jpg"
+             alt="MinuteEarth / MinuteFood"
+             onerror="this.style.display='none'" />
+        <div>
+          <strong>💡 Bonus 細團隊變現參考 — MinuteEarth / MinuteFood（3.35M 訂閱）：</strong>
+          輕量幽默科普，約 4 成收入靠贊助，2026 年仲同 Makeship 眾籌限量賣<strong>「可以搣開嘅大蒜毛公仔」（賣出 1,916 隻！）</strong>—— 零庫存風險試賣實體週邊。
+          <a href="https://www.youtube.com/watch?v=LT1UuQO2C6g" target="_blank" rel="noopener" style="color:#FFB4A2;margin-left:6px;text-decoration:none;font-weight:700;">睇片 ↗</a>
+        </div>
+      </div>
+      <div class="foot">圖片僅作內部討論參考，版權屬原作者／平台所有。數據更新至 2026 年 12 月。</div>
+    </div>
+  </section>
+
+  <!-- 04 CONTENT PILLARS -->
+  <section class="slide" data-title="可以長期拍嘅 4 大題材方向">
+    <div class="inner">
+      <div class="tag">03 · CONTENT DIRECTION</div>
+      <h2>可以長期拍嘅 4 大題材方向</h2>
+      <p class="sub">核心感覺：<strong>「用認真嘅科學，去拆解細路仔啲無聊腦洞同大人嚇細路嘅說話。」</strong><br>夠貼地、小朋友平時會講會笑，而且唔怕好快乾塘。</p>
+      <div class="grid g2">
+        <div class="card top-o">
+          <h3><span>1. 阿媽／阿婆都市傳說實測</span><span class="pill o">最易爆留言</span></h3>
+          <p>由細聽到大嘅嚇細路說話，認真用科學測試到底係真定假！</p>
+          <p class="muted" style="margin-top:6px;"><strong>效果：</strong>爸媽睇完會狂笑兼留言「我阿媽都係咁呃我！」</p>
+        </div>
+        <div class="card top-g">
+          <h3><span>2. 身體奇怪小 Bug</span><span class="pill g">勁有共鳴</span></h3>
+          <p>日日發生、細路一定試過，但從來唔知點解嘅身體反應（皺皮、打嗝、流口水⋯）。</p>
+          <p class="muted" style="margin-top:6px;"><strong>效果：</strong>細路會覺得「哎呀我都係咁！」，好易轉發俾其他家長睇。</p>
+        </div>
+        <div class="card top-b">
+          <h3><span>3. 極端假設狂想曲</span><span class="pill b">最似 What If</span></h3>
+          <p>將一件日常／搞笑事推到極致（一年唔刷牙、30 日只飲可樂、儲屁射火箭⋯），用誇張比喻計數！</p>
+          <p class="muted" style="margin-top:6px;"><strong>效果：</strong>開頭 3 秒畫面感最強，最易吸新觀眾。</p>
+        </div>
+        <div class="card top-a">
+          <h3><span>4. 生活日常 &amp; 比例奇想</span><span class="pill a">題材無限</span></h3>
+          <p>把日常事物放大／縮小 100 倍，或者問「如果突然冇咗某樣嘢」會點樣。</p>
+          <p class="muted" style="margin-top:6px;"><strong>效果：</strong>延伸到物理、動物、屋企電器、太空，拍幾年都得。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TOPIC BANK PART 1 -->
+  <section class="slide" data-title="題庫 1/2：都市傳說 & 身體小 Bug（可撳★）">
+    <div class="inner">
+      <div class="tag green">04 · TOPIC BANK (1–15 / 30)</div>
+      <h2>題庫 Brainstorm ①：撳一下 ★ 揀心水題目！</h2>
+      <p class="sub" style="margin-bottom:14px;">揀完嘅題目會自動帶去最後一頁，方便我哋決定邊 5 條開頭拍。</p>
+      <div class="grid g2">
+        <div>
+          <div class="topic-group-title"><span class="pill o">都市傳說實測</span><span>8 條</span></div>
+          <div class="topic-grid">
+            <div class="topic" data-t="吞西瓜核個肚真係會生西瓜？"><span class="t-star">★</span><div><div class="t-title">吞西瓜核會生西瓜？</div><div class="t-sub">胃酸＋種籽點解發唔到芽</div></div></div>
+            <div class="topic" data-t="吞香口膠會黐死個肚 7 年？"><span class="t-star">★</span><div><div class="t-title">吞香口膠黐住 7 年？</div><div class="t-sub">消化滑梯點推走橡膠粒</div></div></div>
+            <div class="topic" data-t="睇電視太近對眼會變盲／變方形？"><span class="t-star">★</span><div><div class="t-title">睇電視太近會變盲？</div><div class="t-sub">眼睛肌肉疲勞真相</div></div></div>
+            <div class="topic" data-t="拗手指啪啪聲老咗會關節炎？"><span class="t-star">★</span><div><div class="t-title">拗手指會關節炎？</div><div class="t-sub">其實係氣泡爆破聲</div></div></div>
+            <div class="topic" data-t="吹風扇對住塊面瞓會唔會唞唔到氣？"><span class="t-star">★</span><div><div class="t-title">對住風扇瞓會窒息？</div><div class="t-sub">韓國經典傳說實測</div></div></div>
+            <div class="topic" data-t="唔小心吞咗頭髮／指甲會點？"><span class="t-star">★</span><div><div class="t-title">吞咗頭髮／指甲會點？</div><div class="t-sub">角蛋白去咗邊？</div></div></div>
+            <div class="topic" data-t="唔小心飲咗兩啖泳池水會唔會中毒？"><span class="t-star">★</span><div><div class="t-title">飲咗泳池水會唔會中毒？</div><div class="t-sub">氯氣＋仲有啲咩喺入面？</div></div></div>
+            <div class="topic" data-t="跌落地下嘅食物「5 秒規則」係咪真？"><span class="t-star">★</span><div><div class="t-title">食物跌地下「5 秒規則」？</div><div class="t-sub">細菌到底幾快跳上去？</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="topic-group-title"><span class="pill g">身體奇怪小 Bug</span><span>7 條</span></div>
+          <div class="topic-grid">
+            <div class="topic" data-t="點解游水手指會起皺皮？"><span class="t-star">★</span><div><div class="t-title">游水手指起皺皮</div><div class="t-sub">唔係吸水！係車軚防滑紋</div></div></div>
+            <div class="topic" data-t="點解啱啱瞓著會突然 Chok 一吓？"><span class="t-star">★</span><div><div class="t-title">瞓著突然 Chok 一吓</div><div class="t-sub">個腦以為你跌落樓急電醒你</div></div></div>
+            <div class="topic" data-t="點解自己瀡自己唔會覺得痕？"><span class="t-star">★</span><div><div class="t-title">自己瀡自己唔會痕</div><div class="t-sub">小腦早就劇透咗自己</div></div></div>
+            <div class="topic" data-t="點解一諗起檸檬個口就流口水？"><span class="t-star">★</span><div><div class="t-title">諗起檸檬就狂流口水</div><div class="t-sub">大腦提早開動稀釋保護</div></div></div>
+            <div class="topic" data-t="點解見到人打喊露自己會跟住打？"><span class="t-star">★</span><div><div class="t-title">打喊露點解會傳染？</div><div class="t-sub">鏡像神經元同同理心</div></div></div>
+            <div class="topic" data-t="打嗝停唔到，飲水定嚇一嚇有用？"><span class="t-star">★</span><div><div class="t-title">打嗝停唔到邊招最有用？</div><div class="t-sub">橫膈膜抽筋急救測試</div></div></div>
+            <div class="topic" data-t="點解切洋蔥會忍唔住流眼水？"><span class="t-star">★</span><div><div class="t-title">切洋蔥點解狂流眼水？</div><div class="t-sub">洋蔥原來係放化學防禦！</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 TOPIC BANK PART 2 -->
+  <section class="slide" data-title="題庫 2/2：極端假設 & 日常奇想（可撳★）">
+    <div class="inner">
+      <div class="tag blue">04 · TOPIC BANK (16–30 / 30)</div>
+      <h2>題庫 Brainstorm ②：再加多 15 個極端＋日常腦洞！</h2>
+      <p class="sub" style="margin-bottom:14px;">有啲偏向好笑／誇張，有啲貼近日常同屋企物件，一樣可以撳 ★ 收藏。</p>
+      <div class="grid g2">
+        <div>
+          <div class="topic-group-title"><span class="pill b">極端假設狂想曲</span><span>8 條</span></div>
+          <div class="topic-grid">
+            <div class="topic" data-t="儲起全人類嘅屁射火箭上太空？"><span class="t-star">★</span><div><div class="t-title">儲屁要幾多下射上太空？</div><div class="t-sub">甲烷氣體＋火箭推力比喻</div></div></div>
+            <div class="topic" data-t="一年唔刷牙個口入面會變成點？"><span class="t-star">★</span><div><div class="t-title">一年唔刷牙個口變咩王國？</div><div class="t-sub">牙菌膜起樓＋蛀牙危機</div></div></div>
+            <div class="topic" data-t="一年唔剪指甲會生到幾長？"><span class="t-star">★</span><div><div class="t-title">一年唔剪指甲有幾長？</div><div class="t-sub">同返學筆袋／尺仔比長度</div></div></div>
+            <div class="topic" data-t="連續 7 日唔瞓覺個腦會點？"><span class="t-star">★</span><div><div class="t-title">連續 7 日唔瞓覺會點？</div><div class="t-sub">身體清潔隊收唔到工</div></div></div>
+            <div class="topic" data-t="一世只飲可樂唔飲水 30 日會點？"><span class="t-star">★</span><div><div class="t-title">30 日只飲可樂唔飲水？</div><div class="t-sub">方糖堆到有幾高？</div></div></div>
+            <div class="topic" data-t="一個月完全唔沖涼會發生咩事？"><span class="t-star">★</span><div><div class="t-title">一個月唔沖涼皮膚會點？</div><div class="t-sub">油脂、老皮＋微生物大派對</div></div></div>
+            <div class="topic" data-t="如果人類永遠唔再眨眼會點？"><span class="t-star">★</span><div><div class="t-title">如果永遠唔眨眼 1 小時？</div><div class="t-sub">眼角膜「水撥」停工後果</div></div></div>
+            <div class="topic" data-t="一日食 100 粒維他命 C 會變超人？"><span class="t-star">★</span><div><div class="t-title">狂食維他命 C 會變超人？</div><div class="t-sub">最後其實變咗超貴嘅尿！</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="topic-group-title"><span class="pill a">日常奇想 &amp; 放大縮小</span><span>7 條</span></div>
+          <div class="topic-grid">
+            <div class="topic" data-t="如果冇咗手指公今日點返學？"><span class="t-star">★</span><div><div class="t-title">冇咗手指公點樣返學？</div><div class="t-sub">綁鞋帶、揸筆、飲水實測</div></div></div>
+            <div class="topic" data-t="一隻蚊有巴士咁大飛唔飛得起？"><span class="t-star">★</span><div><div class="t-title">蚊有巴士咁大飛唔飛得起？</div><div class="t-sub">體重 vs 翼面積超有趣比例</div></div></div>
+            <div class="topic" data-t="縮小似粒飯入屋企地毯同吸塵機？"><span class="t-star">★</span><div><div class="t-title">縮小入吸塵機見到咩？</div><div class="t-sub">塵蟎怪獸同恐怖大風暴</div></div></div>
+            <div class="topic" data-t="點解錄音聽返自己把聲咁奇怪？"><span class="t-star">★</span><div><div class="t-title">聽錄音自己把聲咁奇怪？</div><div class="t-sub">頭骨傳導 vs 空氣傳導</div></div></div>
+            <div class="topic" data-t="點解擦膠擦得走鉛筆但擦唔走原子筆？"><span class="t-star">★</span><div><div class="t-title">點解擦膠擦得走鉛筆字？</div><div class="t-sub">摩擦力點「捲走」石墨粉</div></div></div>
+            <div class="topic" data-t="如果地球突然停轉 1 秒會點？"><span class="t-star">★</span><div><div class="t-title">地球突然停轉 1 秒？</div><div class="t-sub">全港人同家具會飛去邊？</div></div></div>
+            <div class="topic" data-t="如果貓狗真係識聽廣東話？"><span class="t-star">★</span><div><div class="t-title">貓狗聽得明我哋講咩？</div><div class="t-sub">其實佢哋聽得出幾多個字</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 CHARACTER OPTIONS (5 DIRECTIONS) -->
+  <section class="slide" data-title="角色方向點揀？（5 款）">
+    <div class="inner">
+      <div class="tag">05 · CHARACTER DIRECTION</div>
+      <h2>主角點定位？5 個方向睇邊個最搞笑</h2>
+      <p class="sub" style="margin-bottom:14px;">唔好諗複雜造型，最重要係：<strong>細路記得住、容易做蠢事、每集都可以喺佢身上做實驗。</strong></p>
+
+      <div class="g5-wrap">
+        <div class="card top-a span2">
+          <h3><span>A · 好奇小學生</span><span class="pill a">代入感強</span></h3>
+          <p class="muted" style="font-size:11.5px;">成日問點解嘅鄰家細路</p>
+          <ul>
+            <li><strong>笑位：</strong>成日唔信邪親身試（照吞香口膠、憋尿憋到震）</li>
+            <li><strong>缺點：</strong>市面上較多同類人類細路角色</li>
+          </ul>
+        </div>
+        <div class="card top-o span2">
+          <h3><span>B · 身體小工人</span><span class="pill o">故事性強</span></h3>
+          <p class="muted" style="font-size:11.5px;">簡化版《工作細胞》打工仔</p>
+          <ul>
+            <li><strong>笑位：</strong>「主人又食垃圾！我哋胃部又加班！」崩潰吐槽好有港味</li>
+            <li><strong>缺點：</strong>講太空／物理題目時要「出外勤」</li>
+          </ul>
+        </div>
+        <div class="card top-g span2">
+          <h3><span>C · 外星豆仔</span><span class="pill g">最冇包袱</span></h3>
+          <p class="muted" style="font-size:11.5px;">唔識地球規則嘅小生物</p>
+          <ul>
+            <li><strong>笑位：</strong>成日做出離譜誤解，好笑又唔怕教壞細路</li>
+            <li><strong>缺點：</strong>講人體反應時少少抽離</li>
+          </ul>
+        </div>
+
+        <div class="card top-b span3">
+          <h3><span>D · 香港地道小動物（新）</span><span class="pill b">最有地區特色</span></h3>
+          <p class="muted" style="font-size:11.5px;">例如：街頭八卦<strong>肥麻雀</strong>、或者怕醜<strong>穿山甲</strong></p>
+          <ul>
+            <li><strong>笑位：</strong>每日喺公園／街市偷聽人類細路講嘢，再飛去實驗揭穿「阿媽都市傳說」</li>
+            <li><strong>優點：</strong>香港味道最濃，<strong>海外港人爸媽</strong>見到特別有親切感；出 Sticker / 公仔勁得意！</li>
+          </ul>
+        </div>
+        <div class="card top-p span3">
+          <h3><span>E · 百厭細路 ＋ 冷靜機械人拍檔（新）</span><span class="pill p">節奏最快</span></h3>
+          <p class="muted" style="font-size:11.5px;">一衝動、一理性嘅搞笑二人組</p>
+          <ul>
+            <li><strong>笑位：</strong>細路負責亂嚟「點解唔試吓？」；細粒機械人負責急刹、即時投影數據同掃描身體</li>
+            <li><strong>優點：</strong>天然有衝突＋一問一答，寫廣東話對白超順手，想講咩題目（身體／物理／太空）都零違和！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note dark" style="display:block;"><strong>💡 總結心得：</strong>其實 <strong>「雙主角組合」（例如 C/D 闖禍 ＋ B/機械人 吐槽解答）</strong> 幾乎係最穩贏嘅寫法——節奏比單人旁白快一倍，亦更容易寫出似 <em>StoryBots</em> 嗰種「大人細路一齊笑」嘅對白。</div>
+    </div>
+  </section>
+
+  <!-- 08 WORKFLOW -->
+  <section class="slide" data-title="落實做嘅 Workflow">
+    <div class="inner">
+      <div class="tag blue">06 · PRACTICAL WORKFLOW</div>
+      <h2>落實開工：由一條想法去到出街嘅 6 步</h2>
+      <p class="sub">目標係<strong>整到一套重複用到、唔會燒乾熱情嘅輕量流程</strong>（先唔追求電影級，先求好睇、好笑、穩定出片）。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">STEP 01</div>
+          <h4>揀題＋查真</h4>
+          <p>喺題庫揀 1 條，快速 Google / 醫學網站核實核心科學事實，確保唔講錯。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 02</div>
+          <h4>寫 50s 稿</h4>
+          <p>套用下一頁「三段式公式」，寫成生動廣東話口語，每鏡 1 句。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 03</div>
+          <h4>錄音 / TTS</h4>
+          <p>先錄好聲先！有條 Voiceover 軌，剪片同配畫面節奏先會準。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 04</div>
+          <h4>AI 出圖＋出片</h4>
+          <p>將腳本拆做 8–10 個 4–5 秒鏡頭，生靜圖確認啱 feel 再轉動態短片。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 05</div>
+          <h4>剪片＋音效</h4>
+          <p>加鬼馬 SFX（Boing/滑水/警報）、節奏緊湊，配大字幕＋重點英文名詞。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">STEP 06</div>
+          <h4>雙平台上架</h4>
+          <p>IG Reels 主吸家長留言；YT Shorts 主吸細路睇，再從留言搵下集題目！</p>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-top:14px;">
+        <div class="card soft">
+          <h3>工具參考（到時邊試邊揀）</h3>
+          <ul>
+            <li><strong>生圖＋影片：</strong>Google Flow（Veo）、Kling 3.0、Seedance（視乎當時邊隻順手抵玩；2026 Sora 已停運）</li>
+            <li><strong>廣東話配音：</strong>手機真人錄（最生動！）／ MiniMax Speech ／ CantoneseTTS ／ ElevenLabs</li>
+            <li><strong>剪片：</strong>CapCut / Premiere / AE（整好一 set 字幕同封面模板就快好多）</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <h3>建議開波節奏（防斷更）</h3>
+          <ul>
+            <li><strong>第 1 條：</strong>當純粹試水溫，唔出街都得，純粹摸熟流程要幾多個鐘</li>
+            <li><strong>存貨期：</strong>先整定 <strong>2–3 條</strong> 喺手，先正式開 Account</li>
+            <li><strong>常態期：</strong>輕鬆起步 <strong>每週 1 條</strong> 或 <strong>每兩週 1 條</strong>，睇邊類題型高 Share 再加碼</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 SCRIPT FORMULA -->
+  <section class="slide" data-title="萬能爆款結構：45–60 秒三段式">
+    <div class="inner">
+      <div class="tag">07 · VIRAL SCRIPT FORMULA</div>
+      <h2>萬能爆款結構：45–60 秒三段式</h2>
+      <p class="sub" style="margin-bottom:14px;">每條片只解答 <strong>1 個問題</strong>、用最多 <strong>2 個科學名詞</strong>，其餘全部用細路聽得明嘅比喻。</p>
+
+      <div class="tbar">
+        <div class="tseg" style="background:var(--orange);"><small>0 – 3 秒 · HOOK</small>拋出誤會／誇張問題，留住眼球</div>
+        <div class="tseg" style="background:var(--ink);"><small>3 – 35 秒 · 認真拆解</small>Zoom 入現場，用道具比喻逐格答</div>
+        <div class="tseg" style="background:var(--green);"><small>35 – 55 秒 · 反轉＋CTA</small>意外真相＋問一句引家長留言</div>
+      </div>
+
+      <div class="card">
+        <h3><span>示範：《吞咗香口膠，會黏死個肚 7 年？》</span><span class="pill o">50 秒例子</span></h3>
+        <table class="clean">
+          <thead>
+            <tr><th style="width:82px;">時間</th><th style="width:32%;">畫面發生咩事</th><th style="width:42%;">廣東話對白</th><th style="width:18%;">音效 / 字幕</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill o">0–3s</span></td>
+              <td>主角嚇到震，粒粉紅香口膠跌落肚，彈出「7 YEARS」大警報。</td>
+              <td>「細個阿媽係咪成日話，吞咗香口膠會黐死喺個肚 <strong>7 年</strong>？！」</td>
+              <td>警報 Boing!<br>超大紅字標題</td>
+            </tr>
+            <tr>
+              <td><span class="pill">3–18s</span></td>
+              <td>切入個肚入面，小工人望住粒香口膠俾綠色胃酸浸住都溶唔到。</td>
+              <td>「即刻入個肚睇真啲！雖然胃酸超勁，但香口膠係橡膠底，身體真係消化佢唔到⋯⋯」</td>
+              <td>冒泡聲<br><code>胃酸 Stomach Acid</code></td>
+            </tr>
+            <tr>
+              <td><span class="pill">18–35s</span></td>
+              <td>香口膠想黐落腸壁，點知成條腸滑嘟嘟又識郁，一腳瀡走。</td>
+              <td>「咁咪會黏住？<strong>唔會！</strong>條腸又濕又滑仲不停擠壓，佢根本黏唔實，坐住滑梯照樣沖走！」</td>
+              <td>滑水嗖—聲<br><code>蠕動 Peristalsis</code></td>
+            </tr>
+            <tr>
+              <td><span class="pill g">35–50s</span></td>
+              <td>1–3 日順利「出廠」。反轉畫面：一次吞 10 粒就塞死響警鐘！</td>
+              <td>「1 至 3 日就同便便拜拜！不過⋯一次吞 10 粒就真係會塞車。細個阿媽仲點嚇過你？留言話我知！」</td>
+              <td>沖廁叮聲<br>互動問答卡</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g3" style="margin-top:12px;">
+        <div class="card soft" style="padding:12px 14px;"><strong style="font-size:12.5px;">Hook 句式 ①</strong><p style="font-size:12.5px;">「細個阿媽係咪成日話⋯⋯今日我哋實測吓係真定假！」</p></div>
+        <div class="card soft" style="padding:12px 14px;"><strong style="font-size:12.5px;">Hook 句式 ②</strong><p style="font-size:12.5px;">「如果你一年唔＿＿＿，你個身體會變成點？」</p></div>
+        <div class="card soft" style="padding:12px 14px;"><strong style="font-size:12.5px;">Hook 句式 ③</strong><p style="font-size:12.5px;">「點解每次＿＿＿都會＿＿＿？原來原因完全唔係你諗嗰樣！」</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 BUSINESS MODEL -->
+  <section class="slide" data-title="Potential Business Model">
+    <div class="inner">
+      <div class="tag amber">08 · POTENTIAL BUSINESS MODEL</div>
+      <h2>如果做得起，將來可以點搵錢？</h2>
+      <p class="sub">兒童內容單靠平台廣告唔多，真正賺錢係靠<strong>家長信任＋IP 延伸</strong>。可以分三層慢慢試：</p>
+      <div class="grid g3">
+        <div class="card top-o">
+          <div class="tag">短期 · 有幾千至一萬粉就試得</div>
+          <h3>品牌合作 &amp; 機構贊助</h3>
+          <ul>
+            <li>牙科、兒童維他命／牛奶／健康食品</li>
+            <li>STEM 教育、書店、圖書館／科學館</li>
+            <li>NGO 衛生／環保宣傳片（參考 What If HK 接 WWF）</li>
+            <li>商場親子活動主題宣傳</li>
+          </ul>
+        </div>
+        <div class="card top-b">
+          <div class="tag blue">中期 · 將爆片流量變長尾</div>
+          <h3>數碼產品 &amp; 互動衍生</h3>
+          <ul>
+            <li><strong>網頁小遊戲／Quiz</strong>（帶動流量＋搵贊助）</li>
+            <li><strong>可打印問答卡／活動紙</strong>（PDF 賣俾港人爸媽）</li>
+            <li>Patreon / 家長會籍（投票下集題目、提早睇）</li>
+            <li>YouTube 長片合集（儲夠短片重剪，細路 Loop 睇）</li>
+          </ul>
+        </div>
+        <div class="card dark">
+          <div class="tag" style="color:#FFB4A2;">長期 · IP 真正價值</div>
+          <h3>實體週邊 &amp; 產品</h3>
+          <ul>
+            <li>科普繪本／《阿媽都市傳說》問答閃卡</li>
+            <li>主角公仔／毛公仔（參考 MinuteFood 眾籌零庫存！）</li>
+            <li>實體科普小實驗盒／貼紙／盲盒</li>
+            <li>同海外港人書店／華語親子機構聯乘</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><strong>小提醒（雙平台玩法）：</strong><strong>IG</strong> 主打吸家長（靠 Save、Share 同留言區建立信任）；<strong>YouTube</strong> 主打俾細路睇同儲合集。留意 YT 若勾選 <em>Made for Kids</em> 會自動關閉留言區，所以互動同搵題目主力放喺 IG！</div>
+    </div>
+  </section>
+
+  <!-- 11 WRAP UP / COPY NOTES -->
+  <section class="slide" data-title="傾完整理：一鍵 Copy 結論">
+    <div class="inner">
+      <div class="tag green">09 · LET'S DECIDE!</div>
+      <h2>今日傾掂呢幾樣，就可以開始試第一條</h2>
+      <p class="sub" style="margin-bottom:14px;">你頭先喺題庫撳過 ★ 嘅題目已經自動列咗喺下面。揀埋方向就可以一鍵 Copy 貼返去 WhatsApp！</p>
+
+      <div class="decide-box" style="margin-bottom:12px;">
+        <label>★ 首批想拍嘅心水題目（喺 Slide 5–6 點選）</label>
+        <div class="picked-list" id="pickedList">
+          <span class="muted" style="font-size:12.5px;">未揀題目——可以返去 Slide 5 / 6 撳 ★ 揀幾條！</span>
+        </div>
+      </div>
+
+      <div class="decide-grid">
+        <div class="decide-box">
+          <label>1. 角色方向最鍾意邊種？</label>
+          <select id="dChar">
+            <option value="未定，再傾">未定，再傾</option>
+            <option value="A · 好奇小學生">A · 好奇小學生</option>
+            <option value="B · 身體小工人">B · 身體小工人</option>
+            <option value="C · 外星豆仔／小生物">C · 外星豆仔／小生物</option>
+            <option value="D · 香港地道小動物（肥麻雀／穿山甲）">D · 香港地道小動物（肥麻雀／穿山甲）</option>
+            <option value="E · 百厭細路 ＋ 冷靜機械人拍檔">E · 百厭細路 ＋ 冷靜機械人拍檔</option>
+            <option value="雙主角混搭（例如 D/C 闖禍 ＋ B 吐槽）">雙主角混搭（例如 D/C 闖禍 ＋ B 吐槽）</option>
+          </select>
+        </div>
+        <div class="decide-box">
+          <label>2. 廣東話配音先點試？</label>
+          <select id="dVoice">
+            <option value="未定，兩樣都試一轉">未定，兩樣都試一轉</option>
+            <option value="自己真人錄（試下變聲）">自己真人錄（試下變聲）</option>
+            <option value="AI TTS 先行（求快）">AI TTS 先行（求快）</option>
+            <option value="混合：旁白 TTS＋搞笑位真人">混合：旁白 TTS＋搞笑位真人</option>
+          </select>
+        </div>
+        <div class="decide-box">
+          <label>3. 更新節奏 &amp; 存貨目標</label>
+          <select id="dPace">
+            <option value="先做 1 條試 feel，OK 再儲 2–3 條出街">先做 1 條試 feel，OK 再儲 2–3 條出街</option>
+            <option value="正式每週 1 條">正式每週 1 條</option>
+            <option value="正式每兩週 1 條">正式每兩週 1 條</option>
+          </select>
+        </div>
+        <div class="decide-box">
+          <label>4. 頻道名靈感 / 分工 / 其他諗法</label>
+          <input type="text" id="dNotes" placeholder="例如：邊個寫稿、邊個配音、頻道名諗法…" />
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <button class="btn" id="btnClear">清空選擇</button>
+        <button class="btn primary" id="btnCopy">📋 Copy 傾計結果去 WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bottombar">
+  <span class="hint muted" style="font-size:11.5px;font-family:var(--mono);">← → 換頁 · O 總覽</span>
+  <div class="prog" id="prog"><div class="prog-fill" id="progFill"></div></div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn" id="btnPrev">← 上一頁</button>
+    <button class="btn dark" id="btnNext">下一頁 →</button>
+  </div>
+</footer>
+
+<div class="overview" id="overview">
+  <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;color:#fff;">
+    <h3>所有頁面總覽</h3>
+    <button class="btn" id="btnCloseOv">關閉</button>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</div>
+
+<div class="toast" id="toast">已複製！</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  let cur = 0;
+
+  const counter = document.getElementById('counter');
+  const progFill = document.getElementById('progFill');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const ov = document.getElementById('overview');
+  const ovGrid = document.getElementById('ovGrid');
+  const toast = document.getElementById('toast');
+  const pickedSet = new Set();
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function go(i) {
+    if (i < 0) i = 0;
+    if (i >= total) i = total - 1;
+    cur = i;
+    slides.forEach((s, idx) => {
+      s.classList.remove('active', 'prev');
+      if (idx === cur) { s.classList.add('active'); s.scrollTop = 0; }
+      else if (idx < cur) s.classList.add('prev');
+    });
+    counter.textContent = `${pad(cur + 1)} / ${pad(total)}`;
+    progFill.style.width = `${((cur + 1) / total) * 100}%`;
+    btnPrev.style.opacity = cur === 0 ? 0.4 : 1;
+    btnNext.style.opacity = cur === total - 1 ? 0.4 : 1;
+    if (cur === total - 1) renderPicked();
+  }
+
+  function buildOv() {
+    ovGrid.innerHTML = '';
+    slides.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'ov-card' + (i === cur ? ' cur' : '');
+      d.innerHTML = `<small>SLIDE ${pad(i + 1)}</small><div>${s.dataset.title}</div>`;
+      d.onclick = () => { go(i); ov.classList.remove('open'); };
+      ovGrid.appendChild(d);
+    });
+  }
+
+  document.querySelectorAll('.ag-chip').forEach(c => {
+    c.addEventListener('click', () => go(Number(c.dataset.go)));
+  });
+
+  btnPrev.onclick = () => go(cur - 1);
+  btnNext.onclick = () => go(cur + 1);
+  document.getElementById('btnOv').onclick = () => { buildOv(); ov.classList.toggle('open'); };
+  document.getElementById('btnCloseOv').onclick = () => ov.classList.remove('open');
+  document.getElementById('starJump').onclick = () => go(total - 1);
+  document.getElementById('prog').onclick = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    go(Math.floor(((e.clientX - r.left) / r.width) * total));
+  };
+
+  document.addEventListener('keydown', (e) => {
+    const t = (e.target.tagName || '').toLowerCase();
+    if (['input', 'select', 'textarea'].includes(t)) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); if (!ov.classList.contains('open')) go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (!ov.classList.contains('open')) go(cur - 1); }
+    else if (e.key.toLowerCase() === 'o') { buildOv(); ov.classList.toggle('open'); }
+    else if (e.key === 'Escape') ov.classList.remove('open');
+  });
+
+  // Swipe support
+  let tx = 0, ty = 0;
+  document.getElementById('deck').addEventListener('touchstart', e => {
+    tx = e.changedTouches[0].screenX; ty = e.changedTouches[0].screenY;
+  }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - tx;
+    const dy = e.changedTouches[0].screenY - ty;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? cur + 1 : cur - 1);
+  }, { passive: true });
+
+  // Starred topics logic
+  const starJump = document.getElementById('starJump');
+  const pickedList = document.getElementById('pickedList');
+
+  function renderPicked() {
+    starJump.textContent = `★ 已揀 ${pickedSet.size} 題`;
+    if (pickedSet.size === 0) {
+      pickedList.innerHTML = '<span class="muted" style="font-size:12.5px;">未揀題目——可以返去 Slide 5 / 6 撳 ★ 揀幾條！</span>';
+      return;
+    }
+    pickedList.innerHTML = '';
+    pickedSet.forEach(item => {
+      const chip = document.createElement('span');
+      chip.className = 'picked-chip';
+      chip.textContent = '★ ' + item;
+      pickedList.appendChild(chip);
+    });
+  }
+
+  document.querySelectorAll('.topic').forEach(el => {
+    el.addEventListener('click', () => {
+      const title = el.dataset.t;
+      if (pickedSet.has(title)) {
+        pickedSet.delete(title);
+        el.classList.remove('picked');
+      } else {
+        pickedSet.add(title);
+        el.classList.add('picked');
+      }
+      renderPicked();
+    });
+  });
+
+  document.getElementById('btnClear').onclick = () => {
+    pickedSet.clear();
+    document.querySelectorAll('.topic.picked').forEach(el => el.classList.remove('picked'));
+    document.getElementById('dNotes').value = '';
+    renderPicked();
+  };
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  document.getElementById('btnCopy').onclick = () => {
+    const topics = pickedSet.size ? Array.from(pickedSet).map(t => `• ${t}`).join('\n') : '（未揀）';
+    const text = [
+      '【廣東話兒童科普 · 傾計記錄】',
+      '',
+      '★ 心水題目：',
+      topics,
+      '',
+      `🎭 角色方向：${document.getElementById('dChar').value}`,
+      `🎙 配音方案：${document.getElementById('dVoice').value}`,
+      `📅 出片節奏：${document.getElementById('dPace').value}`,
+      `📝 備註／分工：${document.getElementById('dNotes').value.trim() || '（待補）'}`
+    ].join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('已複製，直接貼落 WhatsApp！'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+      showToast('已複製！');
+    }
+  };
+
+  go(0);
+</script>
+</body>
+</html>
